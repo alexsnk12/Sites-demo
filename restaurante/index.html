@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cantina da Vila | Restaurante (demonstração)</title>
+<meta name="claude:search" content="Site de demonstração de um restaurante fictício, a Cantina da Vila, de comida italiana caseira. Mostra o cardápio com preços, horário, endereço e botão de reserva pelo WhatsApp. Visual com toalha xadrez vermelha e verde. Também chamado de modelo de site para restaurante.">
+<style>
+:root{--bg:#FFFFFF;--ink:#1D2B22;--muted:#5A6B60;--green:#1F4D36;--red:#C8321E;--line:#C9D3CC;--check:#FFFFFF;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121A15;--ink:#EAF1EC;--muted:#A3B5A9;--green:#7FC29A;--line:#2F4136;--check:#121A15}}
+:root[data-theme="dark"]{--bg:#121A15;--ink:#EAF1EC;--muted:#A3B5A9;--green:#7FC29A;--line:#2F4136;--check:#121A15}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;margin:0}
+.wrap{max-width:720px;margin:0 auto;padding:0 22px}
+.check{height:34px;background:conic-gradient(var(--red) 25%,var(--check) 0 50%,var(--red) 0 75%,var(--check) 0) 0 0/34px 34px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0;font-size:14px}
+.brand{font:italic 700 24px Georgia,serif;color:var(--green)}
+.demo{border:1px solid var(--line);border-radius:99px;padding:3px 12px;color:var(--muted)}
+h1{font-size:clamp(42px,10vw,68px);line-height:1.02;margin:34px 0 16px;color:var(--green)}
+.lead{font-size:19px;max-width:32ch;color:var(--muted);margin:0 0 26px}
+.btn{background:var(--red);color:#fff;border:0;border-radius:99px;padding:15px 28px;font:700 17px system-ui,sans-serif;cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+section{padding:46px 0 6px}
+h2{font-size:32px;color:var(--green);margin-bottom:4px}
+.sub{color:var(--muted);margin:0 0 20px}
+.menu{display:grid;gap:0 44px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.item{padding:14px 0}
+.item .l{display:flex;align-items:baseline;gap:8px}
+.item h3{font-size:20px}.item .dots{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px)}
+.item .p{font:700 18px Georgia,serif;color:var(--red);white-space:nowrap}
+.item p{margin:2px 0 0;color:var(--muted);font-size:15px}
+.info{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.info h3{font-size:19px;margin-bottom:2px}.info p{margin:0;color:var(--muted)}
+.cta{margin-top:46px;text-align:center;padding:40px 0 20px}
+.cta h2{margin-bottom:18px}
+#msg{min-height:1.5em;margin:14px 0 0;font-size:15px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 22px 28px}
+</style>
+</head>
+<body>
+<div class="check"></div>
+<div class="wrap">
+ <div class="top"><span class="brand">Cantina da Vila</span><span class="demo">Site de demonstração</span></div>
+ <h1>Massa fresca, mesa farta.</h1>
+ <p class="lead">Comida italiana caseira, feita na hora, do jeito que a nonna ensinou.</p>
+ <button class="btn" data-zap>Reservar mesa pelo WhatsApp</button>
+
+ <section>
+  <h2>Cardápio</h2>
+  <p class="sub">Pratos e valores de exemplo para esta demonstração.</p>
+  <div class="menu">
+   <div class="item"><div class="l"><h3>Spaghetti à bolonhesa</h3><span class="dots"></span><span class="p">R$ 38</span></div><p>Molho de carne cozido por 4 horas</p></div>
+   <div class="item"><div class="l"><h3>Lasanha da casa</h3><span class="dots"></span><span class="p">R$ 42</span></div><p>Cinco camadas, queijo gratinado</p></div>
+   <div class="item"><div class="l"><h3>Risoto de cogumelos</h3><span class="dots"></span><span class="p">R$ 46</span></div><p>Arroz arbóreo e parmesão</p></div>
+   <div class="item"><div class="l"><h3>Salada caprese</h3><span class="dots"></span><span class="p">R$ 28</span></div><p>Tomate, mussarela de búfala e manjericão</p></div>
+   <div class="item"><div class="l"><h3>Tiramisù</h3><span class="dots"></span><span class="p">R$ 22</span></div><p>Sobremesa feita todo dia</p></div>
+   <div class="item"><div class="l"><h3>Suco natural</h3><span class="dots"></span><span class="p">R$ 9</span></div><p>Laranja, limão ou maracujá</p></div>
+  </div>
+ </section>
+
+ <section>
+  <div class="info">
+   <div><h3>Horário</h3><p>Terça a domingo, das 11h30 às 23h</p></div>
+   <div><h3>Endereço</h3><p>Rua Exemplo, 456, Brasília-DF</p></div>
+   <div><h3>Reservas</h3><p>Aceitamos grupos de até 12 pessoas</p></div>
+  </div>
+ </section>
+
+ <div class="cta">
+  <h2>Venha jantar com a gente</h2>
+  <button class="btn" data-zap>Reservar mesa pelo WhatsApp</button>
+  <p id="msg" aria-live="polite"></p>
+ </div>
+</div>
+<div class="check"></div>
+<footer>Site de demonstração criado por Reis Web Digital</footer>
+<script>
+document.querySelectorAll("[data-zap]").forEach(function(b){b.addEventListener("click",function(){
+var m=document.getElementById("msg");m.textContent="Na versão real, este botão abre o WhatsApp do restaurante.";
+m.scrollIntoView({behavior:"smooth",block:"center"});});});
+</script>
+</body>
+</html>

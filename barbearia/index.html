@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Navalha &amp; Cia | Barbearia (demonstração)</title>
+<meta name="claude:search" content="Site de demonstração de uma barbearia fictícia, a Navalha &amp; Cia. Mostra serviços com preços, horário de funcionamento, endereço e botão de agendamento pelo WhatsApp. Visual em verde-petróleo com listras de barbeiro. Também chamado de modelo de site para barbearia.">
+<style>
+:root{--bg:#F2F5F4;--ink:#0F2A2B;--muted:#4C6667;--teal:#0F3D3E;--on-teal:#F2F5F4;--red:#C23B32;--blue:#26427A;--line:#B9CBCA;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1A1B;--ink:#E8EFEE;--muted:#9DB5B4;--teal:#12292A;--on-teal:#E8EFEE;--line:#2A4647}}
+:root[data-theme="dark"]{--bg:#0B1A1B;--ink:#E8EFEE;--muted:#9DB5B4;--teal:#12292A;--on-teal:#E8EFEE;--line:#2A4647}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2{font-family:Rockwell,"Roboto Slab",Georgia,serif;line-height:1.1;margin:0}
+.wrap{max-width:680px;margin:0 auto;padding:0 22px}
+header{background:var(--teal);color:var(--on-teal);padding:18px 0 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px}
+.brand{font:700 20px Rockwell,"Roboto Slab",Georgia,serif}
+.demo{border:1px solid currentColor;border-radius:99px;padding:3px 12px;opacity:.85}
+h1{font-size:clamp(38px,9vw,60px);margin-top:44px}
+header p{max-width:30ch;font-size:19px;margin:16px 0 26px;opacity:.9}
+.btn{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:8px;padding:15px 24px;font:700 17px system-ui,sans-serif;cursor:pointer}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.pole{height:12px;background:repeating-linear-gradient(-45deg,var(--red) 0 14px,#fff 14px 28px,var(--blue) 28px 42px,#fff 42px 56px)}
+section{padding:40px 0 8px}
+h2{font-size:30px;margin-bottom:6px}
+.sub{color:var(--muted);margin:0 0 18px}
+.row{display:flex;align-items:baseline;gap:10px;padding:14px 0;border-bottom:1px dotted var(--line)}
+.row b{font-weight:600}.row small{display:block;color:var(--muted);font-size:14px}
+.row .dots{flex:1}.row .price{font:700 19px Rockwell,Georgia,serif;white-space:nowrap}
+.info{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.info h3{margin:0 0 4px;font:700 18px Rockwell,Georgia,serif}.info p{margin:0;color:var(--muted)}
+.cta{background:var(--teal);color:var(--on-teal);margin-top:40px;padding:36px 0 44px;text-align:center}
+.cta h2{margin-bottom:18px}
+#msg{min-height:1.5em;margin:14px 0 0;font-size:15px;opacity:.9}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:18px 22px 26px}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top"><span class="brand">Navalha &amp; Cia</span><span class="demo">Site de demonstração</span></div>
+  <h1>Corte de verdade, hora marcada.</h1>
+  <p>Barba, cabelo e cerveja gelada na espera. Agende sem fila.</p>
+  <button class="btn" data-zap>Agendar pelo WhatsApp</button>
+ </div>
+</header>
+<div class="pole"></div>
+<main class="wrap">
+ <section>
+  <h2>Serviços e preços</h2>
+  <p class="sub">Valores de exemplo para esta demonstração.</p>
+  <div class="row"><div><b>Corte clássico</b><small>Tesoura e máquina, finalização com navalha</small></div><span class="dots"></span><span class="price">R$ 45</span></div>
+  <div class="row"><div><b>Barba completa</b><small>Toalha quente e hidratação</small></div><span class="dots"></span><span class="price">R$ 35</span></div>
+  <div class="row"><div><b>Corte + barba</b><small>O combo mais pedido da casa</small></div><span class="dots"></span><span class="price">R$ 70</span></div>
+  <div class="row"><div><b>Sobrancelha</b><small>Na navalha ou na pinça</small></div><span class="dots"></span><span class="price">R$ 15</span></div>
+ </section>
+ <section>
+  <div class="info">
+   <div><h3>Horário</h3><p>Segunda a sábado, das 9h às 20h</p></div>
+   <div><h3>Endereço</h3><p>Rua Exemplo, 123, Brasília-DF</p></div>
+   <div><h3>Pagamento</h3><p>Pix, cartão e dinheiro</p></div>
+  </div>
+ </section>
+</main>
+<div class="cta">
+ <div class="wrap">
+  <h2>Garanta seu horário</h2>
+  <button class="btn" data-zap>Agendar pelo WhatsApp</button>
+  <p id="msg" aria-live="polite"></p>
+ </div>
+</div>
+<footer>Site de demonstração criado por Reis Web Digital</footer>
+<script>
+document.querySelectorAll("[data-zap]").forEach(function(b){b.addEventListener("click",function(){
+document.getElementById("msg").textContent="Na versão real, este botão abre o WhatsApp da barbearia.";
+document.getElementById("msg").scrollIntoView({behavior:"smooth",block:"center"});});});
+</script>
+</body>
+</html>
