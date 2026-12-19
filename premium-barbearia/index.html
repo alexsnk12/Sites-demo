@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Navalha &amp; Cia — Barbearia Premium (Demonstração Reis Web Digital)</title>
+<meta name="description" content="Demonstração premium Reis Web Digital: catálogo de cortes com fotos e preços, carrinho e agendamento online para barbearias de Brasília-DF.">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--bg:#12100e;--card:#1d1a16;--line:#332c22;--gold:#c9a45c;--gold2:#e6c888;--txt:#f3ede2;--mut:#b8ab94;--green:#25d366}
+  body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--txt)}
+  .sans{font-family:Arial,Helvetica,sans-serif}
+  header{position:sticky;top:0;z-index:50;background:rgba(18,16,14,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:14px 20px}
+  .logo{font-size:22px;letter-spacing:2px}.logo b{color:var(--gold)}
+  .cartbtn{background:var(--gold);color:#171310;border:none;border-radius:999px;padding:10px 18px;font-weight:bold;cursor:pointer;font-size:15px}
+  .cartbtn span{background:#171310;color:var(--gold2);border-radius:999px;padding:1px 8px;margin-left:6px}
+  .hero{position:relative;min-height:62vh;display:flex;align-items:flex-end;background:url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=1600&auto=format&fit=crop') center/cover}
+  .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(18,16,14,.96))}
+  .hero-in{position:relative;z-index:2;padding:40px 20px;max-width:1100px;margin:0 auto;width:100%}
+  .badge{display:inline-block;background:var(--gold);color:#171310;font-weight:bold;padding:5px 14px;border-radius:999px;font-size:13px;letter-spacing:1px}
+  h1{font-size:clamp(38px,7vw,68px);line-height:1.05;margin:14px 0}
+  h1 em{color:var(--gold2)}
+  .hero p{color:#e8dfcd;font-size:18px;max-width:640px}
+  .demo-note{margin-top:16px;display:inline-block;border:1px dashed var(--gold);color:var(--gold2);padding:8px 14px;border-radius:10px;font-size:14px}
+  section{max-width:1100px;margin:0 auto;padding:48px 20px}
+  h2{font-size:32px;margin-bottom:6px}h2 em{color:var(--gold)}
+  .sub{color:var(--mut);margin-bottom:26px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+  .card img{width:100%;height:220px;object-fit:cover}
+  .card-in{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .card h3{font-size:22px}
+  .card p{color:var(--mut);font-size:15px;flex:1}
+  .row{display:flex;justify-content:space-between;align-items:center}
+  .price{font-size:26px;color:var(--gold2);font-weight:bold}
+  .price small{display:block;font-size:11px;color:var(--mut);font-weight:normal;letter-spacing:1px}
+  .add{background:var(--gold);border:none;color:#171310;font-weight:bold;padding:12px 18px;border-radius:12px;cursor:pointer;font-size:15px}
+  .add:active{transform:scale(.97)}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .step b{color:var(--gold);font-size:28px}
+  /* Drawer carrinho */
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:90;display:none}
+  .drawer{position:fixed;top:0;right:-440px;width:min(430px,94vw);height:100dvh;background:#1a1712;z-index:100;transition:right .3s;overflow-y:auto;padding:22px;border-left:1px solid var(--line)}
+  .drawer.open{right:0}.overlay.open{display:block}
+  .drawer h3{font-size:24px;margin-bottom:4px}
+  .close{float:right;background:none;border:1px solid var(--line);color:var(--txt);border-radius:999px;width:36px;height:36px;cursor:pointer;font-size:17px}
+  .item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .qty{display:flex;align-items:center;gap:8px}
+  .qty button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer;font-size:16px}
+  .empty{color:var(--mut);padding:22px 0;text-align:center}
+  .total{display:flex;justify-content:space-between;font-size:21px;font-weight:bold;padding:16px 0}
+  .lbl{font-size:13px;letter-spacing:1px;color:var(--gold2);text-transform:uppercase;margin:20px 0 10px;font-weight:bold}
+  .days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+  .day{min-width:64px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 4px;cursor:pointer;color:var(--txt)}
+  .day small{display:block;color:var(--mut);text-transform:capitalize}
+  .day.sel{background:var(--gold);color:#171310}.day.sel small{color:#4a3d22}
+  .times{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .time{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 0;cursor:pointer;color:var(--txt);font-size:15px}
+  .time.sel{background:var(--gold);color:#171310;font-weight:bold}
+  .time:disabled{opacity:.32;text-decoration:line-through;cursor:not-allowed}
+  input[type=text]{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px;color:var(--txt);font-size:16px}
+  .finish{width:100%;background:var(--green);color:#0b2e18;border:none;border-radius:14px;padding:16px;font-size:17px;font-weight:bold;cursor:pointer;margin-top:22px}
+  .finish:disabled{opacity:.4;cursor:not-allowed}
+  .hint{color:var(--mut);font-size:13px;text-align:center;margin-top:10px}
+  footer{border-top:1px solid var(--line);padding:34px 20px;text-align:center;color:var(--mut)}
+  footer b{color:var(--gold2)}
+  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(90px);background:var(--gold);color:#171310;font-weight:bold;padding:13px 22px;border-radius:999px;z-index:120;transition:transform .3s;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">NAVALHA <b>&amp; CIA</b></div>
+  <button class="cartbtn sans" onclick="openCart()">🛒 Carrinho <span id="cartCount">0</span></button>
+</header>
+
+<div class="hero">
+  <div class="hero-in">
+    <span class="badge sans">★ DEMONSTRAÇÃO PREMIUM</span>
+    <h1>Escolha o corte.<br>Agende em <em>1 minuto.</em></h1>
+    <p>Catálogo com foto e preço, carrinho de compras e calendário de agendamento — direto no site da sua barbearia, sem depender de DM.</p>
+    <span class="demo-note sans">⚠️ Valores de exemplo — demonstração Reis Web Digital</span>
+  </div>
+</div>
+
+<section>
+  <h2>Catálogo de <em>serviços</em></h2>
+  <p class="sub sans">Toque em “Adicionar”, monte seu combo e escolha o melhor dia e horário.</p>
+  <div class="grid" id="catalog"></div>
+</section>
+
+<section>
+  <h2>Como <em>funciona</em></h2>
+  <p class="sub sans">O cliente faz tudo sozinho, e você recebe o pedido pronto no WhatsApp.</p>
+  <div class="steps sans">
+    <div class="step"><b>1</b><h3>Escolhe</h3><p>Foto real, descrição e preço de cada corte no catálogo.</p></div>
+    <div class="step"><b>2</b><h3>Agenda</h3><p>Calendário com dias e horários livres — ocupado aparece bloqueado.</p></div>
+    <div class="step"><b>3</b><h3>Confirma</h3><p>Resumo completo (serviços, total, data e hora) chega no seu WhatsApp.</p></div>
+  </div>
+</section>
+
+<footer class="sans">
+  <p><b>Navalha &amp; Cia</b> — barbearia de demonstração · Brasília-DF</p>
+  <p style="margin-top:8px">Site premium criado pela <b>Reis Web Digital</b> · Fotos: Unsplash · Valores de exemplo</p>
+</footer>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="drawer sans" id="drawer" aria-label="Carrinho e agendamento">
+  <button class="close" onclick="closeCart()">✕</button>
+  <h3>Seu agendamento</h3>
+  <p style="color:var(--mut);font-size:14px">Confira os serviços, escolha dia e horário.</p>
+  <div id="items"></div>
+  <div class="total"><span>Total</span><span id="total">R$ 0,00</span></div>
+
+  <div class="lbl">📅 Escolha o dia</div>
+  <div class="days" id="days"></div>
+
+  <div class="lbl">🕐 Escolha o horário</div>
+  <div class="times" id="times"></div>
+
+  <div class="lbl">Seu nome</div>
+  <input type="text" id="name" placeholder="Como te chamamos?" autocomplete="name">
+
+  <button class="finish" id="finish" onclick="finish()" disabled>Finalizar pelo WhatsApp</button>
+  <p class="hint" id="hint">Adicione um serviço e escolha dia e horário.</p>
+</aside>
+<div class="toast sans" id="toast">Adicionado ao carrinho ✓</div>
+
+<script>
+const WHATSAPP_DEMO = '5500000000000'; // demonstração: trocar pelo número da barbearia
+const SERVICES = [
+  {id:'degrade', name:'Degradê', desc:'Fade na régua, acabamento limpo e finalização com pomada.', price:45, img:'https://images.unsplash.com/photo-1622286342621-4bd786c2447c?q=80&w=800&auto=format&fit=crop'},
+  {id:'zero-alta', name:'Zero Alta', desc:'Máquina zero na lateral alta, contraste marcado e estilo.', price:35, img:'https://images.unsplash.com/photo-1493256338651-d82f7acb2b38?q=80&w=800&auto=format&fit=crop'},
+  {id:'zero-baixa', name:'Zero Baixa', desc:'Zero só na parte de baixo, transição suave e natural.', price:35, img:'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?q=80&w=800&auto=format&fit=crop'},
+  {id:'tesoura', name:'Corte na Tesoura', desc:'Clássico na tesoura, caimento natural e textura.', price:40, img:'https://images.unsplash.com/photo-1605497788044-5a32c7078486?q=80&w=800&auto=format&fit=crop'},
+  {id:'platinar', name:'Platinar (branco gelo)', desc:'Descoloração completa até o branco gelo, com matização.', price:120, img:'https://images.unsplash.com/photo-1622287162716-f311baa1a2b8?q=80&w=800&auto=format&fit=crop'},
+  {id:'descolorir', name:'Descolorir / Louro', desc:'Clareamento para loiro, com tratamento pós-química.', price:90, img:'https://images.unsplash.com/photo-1567894340315-735d7c361db0?q=80&w=800&auto=format&fit=crop'},
+  {id:'barba', name:'Barba na Navalha', desc:'Toalha quente, navalha e óleo finalizador.', price:30, img:'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=800&auto=format&fit=crop'},
+  {id:'combo', name:'Combo Corte + Barba', desc:'O pacote completo: corte do seu jeito + barba alinhada.', price:65, img:'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=800&auto=format&fit=crop'}
+];
+const cart = new Map();
+let selDay = null, selTime = null;
+const fmt = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+
+document.getElementById('catalog').innerHTML = SERVICES.map(s=>`
+  <article class="card">
+    <img src="${s.img}" alt="${s.name}" loading="lazy">
+    <div class="card-in">
+      <h3>${s.name}</h3><p class="sans">${s.desc}</p>
+      <div class="row">
+        <div class="price">${fmt(s.price)}<small>VALOR DE EXEMPLO</small></div>
+        <button class="add sans" onclick="add('${s.id}')">+ Adicionar</button>
+      </div>
+    </div>
+  </article>`).join('');
+
+function add(id){ cart.set(id,(cart.get(id)||0)+1); render();
+  const t=document.getElementById('toast'); t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),1600); }
+function change(id,d){ const q=(cart.get(id)||0)+d;
+  q<=0 ? cart.delete(id) : cart.set(id,q); render(); }
+function total(){ let t=0; cart.forEach((q,id)=>t+=SERVICES.find(s=>s.id===id).price*q); return t; }
+function count(){ let c=0; cart.forEach(q=>c+=q); return c; }
+
+function render(){
+  document.getElementById('cartCount').textContent = count();
+  const box=document.getElementById('items');
+  if(!cart.size){ box.innerHTML='<p class="empty">Carrinho vazio.<br>Escolha um corte no catálogo 💈</p>'; }
+  else box.innerHTML=[...cart].map(([id,q])=>{ const s=SERVICES.find(x=>x.id===id); return `
+    <div class="item"><div><b>${s.name}</b><br><small style="color:var(--mut)">${fmt(s.price)} cada</small></div>
+    <div class="qty"><button onclick="change('${id}',-1)">−</button><b>${q}</b><button onclick="change('${id}',1)">+</button></div>
+    <b>${fmt(s.price*q)}</b></div>`;}).join('');
+  document.getElementById('total').textContent = fmt(total());
+  validate();
+}
+
+/* Calendário: próximos 7 dias (sem domingo), horários 9h–19h */
+const daysEl=document.getElementById('days'); const dayList=[];
+for(let i=0; dayList.length<7; i++){ const d=new Date(); d.setDate(d.getDate()+i);
+  if(d.getDay()===0) continue; dayList.push(d); }
+daysEl.innerHTML = dayList.map((d,i)=>`
+  <button class="day" onclick="pickDay(${i},this)">
+    <small>${d.toLocaleDateString('pt-BR',{weekday:'short'}).replace('.','')}</small>
+    <b style="font-size:19px">${d.getDate()}</b>
+    <small>${d.toLocaleDateString('pt-BR',{month:'short'}).replace('.','')}</small>
+  </button>`).join('');
+
+function pickDay(i,el){ selDay=dayList[i]; selTime=null;
+  document.querySelectorAll('.day').forEach(x=>x.classList.remove('sel')); el.classList.add('sel');
+  renderTimes(i); validate(); }
+function renderTimes(dayIdx){
+  const times=[]; for(let h=9;h<=19;h++){ times.push(h+':00'); if(h<19) times.push(h+':30'); }
+  // ocupação fictícia determinística para a demonstração
+  document.getElementById('times').innerHTML = times.map((t,j)=>{
+    const busy = ((dayIdx*7 + j*3) % 5 === 0);
+    return `<button class="time" ${busy?'disabled':''} onclick="pickTime('${t}',this)">${t}</button>`;
+  }).join('');
+}
+function pickTime(t,el){ selTime=t;
+  document.querySelectorAll('.time').forEach(x=>x.classList.remove('sel')); el.classList.add('sel'); validate(); }
+
+function validate(){
+  const ok = cart.size && selDay && selTime;
+  document.getElementById('finish').disabled = !ok;
+  document.getElementById('hint').textContent = ok
+    ? 'Tudo certo! Toque para confirmar no WhatsApp.'
+    : 'Adicione um serviço e escolha dia e horário.';
+}
+function openCart(){ document.getElementById('drawer').classList.add('open');
+  document.getElementById('overlay').classList.add('open'); }
+function closeCart(){ document.getElementById('drawer').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open'); }
+
+function finish(){
+  const name=document.getElementById('name').value.trim();
+  const lines=[...cart].map(([id,q])=>{const s=SERVICES.find(x=>x.id===id);
+    return `• ${s.name} x${q} — ${fmt(s.price*q)}`;});
+  const date=selDay.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+  const msg=`Olá, Navalha & Cia! Quero agendar pelo site 💈\n\n${lines.join('\n')}\n\nTotal: ${fmt(total())}\n📅 ${date} às ${selTime}${name?`\nNome: ${name}`:''}\n\n(valores de exemplo — demonstração)`;
+  window.open(`https://wa.me/${WHATSAPP_DEMO}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+render();
+</script>
+</body>
+</html>
