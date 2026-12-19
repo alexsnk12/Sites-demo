@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Reis Web Digital | Sites profissionais para comércios</title>
-<meta name="description" content="Sites profissionais para barbearias, restaurantes, estética e lojas em Brasília-DF. Seu comércio visível no Google.">
+<meta name="description" content="Sites profissionais para barbearias, restaurantes, estética e lojas em Brasília-DF. Plano Básico e Premium com preço pronto. Seu comércio visível no Google.">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   body { background:#0b1220; color:#e8edf7; line-height:1.6; }
@@ -18,13 +18,29 @@
   .hero p { color:#a9b6cc; font-size:1.1rem; max-width:620px; margin:0 auto 28px; }
   .btn { display:inline-block; background:#38bdf8; color:#06202f; font-weight:700; padding:14px 28px; border-radius:999px; text-decoration:none; }
   .btn:hover { background:#7dd3fc; }
-  h2 { font-size:1.6rem; margin:48px 0 20px; text-align:center; }
-  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; }
+  h2 { font-size:1.6rem; margin:48px 0 8px; text-align:center; }
+  .sub { text-align:center; color:#a9b6cc; margin-bottom:24px; }
+  .catalogo { margin-top:40px; }
+  .catalogo-head { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; margin-bottom:20px; }
+  .catalogo-head h3 { font-size:1.35rem; }
+  .preco { background:#111c31; border:1px solid #1e2c47; border-radius:999px; padding:6px 16px; font-weight:700; color:#38bdf8; white-space:nowrap; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px; }
   .card { background:#111c31; border:1px solid #1e2c47; border-radius:16px; padding:28px; }
   .card .icon { font-size:2rem; margin-bottom:12px; }
-  .card h3 { margin-bottom:8px; }
+  .card h4 { margin-bottom:8px; font-size:1.1rem; }
   .card p { color:#a9b6cc; margin-bottom:16px; }
   .card a { color:#38bdf8; font-weight:600; text-decoration:none; }
+  .premium-destaque { border:2px solid #38bdf8; background:linear-gradient(160deg,#12263f,#111c31); }
+  .selo { display:inline-block; background:#38bdf8; color:#06202f; font-weight:800; font-size:.8rem; letter-spacing:.5px; padding:4px 12px; border-radius:999px; margin-bottom:14px; }
+  .planos { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; }
+  .plano { background:#111c31; border:1px solid #1e2c47; border-radius:20px; padding:32px 28px; }
+  .plano.destaque { border:2px solid #38bdf8; }
+  .plano h3 { font-size:1.3rem; margin-bottom:6px; }
+  .plano .valor { font-size:2.2rem; font-weight:800; color:#38bdf8; margin-bottom:4px; }
+  .plano .condicao { color:#a9b6cc; margin-bottom:20px; }
+  .plano ul { list-style:none; margin-bottom:24px; }
+  .plano li { padding:6px 0; color:#dbe4f3; }
+  .plano li::before { content:"✅ "; }
   .steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:20px; text-align:center; }
   .step { background:#111c31; border:1px solid #1e2c47; border-radius:16px; padding:24px; }
   .step b { display:block; font-size:1.8rem; color:#38bdf8; margin-bottom:8px; }
@@ -43,37 +59,93 @@
 
   <section class="hero">
     <h1>Seu comércio <span>visível no Google</span> 🔎</h1>
-    <p>Sites profissionais para barbearias, restaurantes, estética e lojas. Página rápida, bonita no celular e com botão direto pro seu WhatsApp.</p>
+    <p>Sites profissionais para barbearias, restaurantes, estética e lojas. Página rápida, bonita no celular e com botão direto pro seu WhatsApp. Preço pronto, sem surpresa.</p>
     <a class="btn" href="https://allmylinks.com/reiswebdigital">Pedir orçamento</a>
   </section>
 
-  <h2>Veja exemplos reais</h2>
-  <div class="cards">
-    <div class="card">
-      <div class="icon">✂️</div>
-      <h3>Site para barbearia</h3>
-      <p>Serviços, preços e agendamento pelo WhatsApp, do jeito que seu cliente procura.</p>
-      <a href="https://alexsnk12.github.io/Sites-demo/barbearia/">Ver exemplo →</a>
+  <h2>Catálogo de exemplos</h2>
+  <p class="sub">Veja como fica o site do seu comércio em cada plano.</p>
+
+  <section class="catalogo">
+    <div class="catalogo-head">
+      <h3>⭐ Plano Premium</h3>
+      <span class="preco">R$ 1.497</span>
     </div>
-    <div class="card">
-      <div class="icon">🍽️</div>
-      <h3>Site para restaurante</h3>
-      <p>Cardápio, fotos e pedido/reserva em um toque, direto no celular do cliente.</p>
-      <a href="https://alexsnk12.github.io/Sites-demo/restaurante/">Ver exemplo →</a>
+    <div class="cards">
+      <div class="card premium-destaque">
+        <span class="selo">PREMIUM</span>
+        <div class="icon">💈</div>
+        <h4>Barbearia Premium</h4>
+        <p>Catálogo de cortes com foto real e preço em cada serviço, carrinho de compras com total e calendário pra cliente escolher dia e horário. Finaliza direto no seu WhatsApp.</p>
+        <a href="https://alexsnk12.github.io/Sites-demo/premium-barbearia/">Ver exemplo Premium →</a>
+      </div>
     </div>
-    <div class="card">
-      <div class="icon">🛍️</div>
-      <h3>Site para loja</h3>
-      <p>Vitrine dos seus produtos com link direto pra conversa e venda pelo WhatsApp.</p>
-      <a href="https://alexsnk12.github.io/Sites-demo/loja/">Ver exemplo →</a>
+  </section>
+
+  <section class="catalogo">
+    <div class="catalogo-head">
+      <h3>Plano Básico</h3>
+      <span class="preco">R$ 597</span>
     </div>
-    <div class="card">
-      <div class="icon">✨</div>
-      <h3>Site para estética e beleza</h3>
-      <p>Sobrancelha, bronze, cílios e agendamento direto no seu WhatsApp.</p>
-      <a href="https://alexsnk12.github.io/Sites-demo/estetica/">Ver exemplo →</a>
+    <div class="cards">
+      <div class="card">
+        <div class="icon">✂️</div>
+        <h4>Site para barbearia</h4>
+        <p>Serviços, preços e agendamento pelo WhatsApp, do jeito que seu cliente procura.</p>
+        <a href="https://alexsnk12.github.io/Sites-demo/barbearia/">Ver exemplo →</a>
+      </div>
+      <div class="card">
+        <div class="icon">🍽️</div>
+        <h4>Site para restaurante</h4>
+        <p>Cardápio, fotos e pedido/reserva em um toque, direto no celular do cliente.</p>
+        <a href="https://alexsnk12.github.io/Sites-demo/restaurante/">Ver exemplo →</a>
+      </div>
+      <div class="card">
+        <div class="icon">✨</div>
+        <h4>Site para estética e beleza</h4>
+        <p>Sobrancelha, bronze, cílios e agendamento direto no seu WhatsApp.</p>
+        <a href="https://alexsnk12.github.io/Sites-demo/estetica/">Ver exemplo →</a>
+      </div>
+      <div class="card">
+        <div class="icon">🛍️</div>
+        <h4>Site para loja</h4>
+        <p>Vitrine dos seus produtos com link direto pra conversa e venda pelo WhatsApp.</p>
+        <a href="https://alexsnk12.github.io/Sites-demo/loja/">Ver exemplo →</a>
+      </div>
+    </div>
+  </section>
+
+  <h2>Pacotes com preço pronto</h2>
+  <p class="sub">Sem orçamento escondido: você já sabe quanto vai investir.</p>
+  <div class="planos">
+    <div class="plano">
+      <h3>Plano Básico</h3>
+      <div class="valor">R$ 597</div>
+      <p class="condicao">Metade de entrada, metade na entrega</p>
+      <ul>
+        <li>Site profissional de uma página</li>
+        <li>Serviços, fotos e localização</li>
+        <li>Botão direto pro seu WhatsApp</li>
+        <li>Bonito e rápido no celular</li>
+      </ul>
+      <a class="btn" href="https://allmylinks.com/reiswebdigital">Quero o Básico</a>
+    </div>
+    <div class="plano destaque">
+      <span class="selo">MAIS COMPLETO</span>
+      <h3>Plano Premium ⭐</h3>
+      <div class="valor">R$ 1.497</div>
+      <p class="condicao">Metade de entrada, metade na entrega</p>
+      <ul>
+        <li>Tudo do Plano Básico</li>
+        <li>Catálogo com fotos reais e preço em cada serviço/produto</li>
+        <li>Carrinho de compras com total</li>
+        <li>Calendário de agendamento (dia e horário)</li>
+        <li>Pedido finaliza direto no seu WhatsApp</li>
+      </ul>
+      <a class="btn" href="https://allmylinks.com/reiswebdigital">Quero o Premium</a>
     </div>
   </div>
+  <p class="sub" style="margin-top:20px">Manutenção opcional: R$ 59/mês (atualizações de preços, fotos e horários).</p>
 
   <h2>Como funciona</h2>
   <div class="steps">
@@ -84,7 +156,7 @@
 
   <section class="cta">
     <h2 style="margin-top:0">Bora tirar seu comércio do invisível?</h2>
-    <p>Peça um orçamento sem compromisso e veja como seu negócio pode aparecer no Google.</p>
+    <p>Escolha seu plano e peça sem compromisso. Seu negócio aparecendo no Google, do jeito certo.</p>
     <a class="btn" href="https://allmylinks.com/reiswebdigital">Pedir orçamento</a>
   </section>
 
