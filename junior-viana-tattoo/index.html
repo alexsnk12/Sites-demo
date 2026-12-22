@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Junio Viana Tattoo — Águas Claras, Brasília</title>
+<meta name="description" content="Artes exclusivas em Águas Claras, Brasília. Fine line, floral, realismo preto e cinza, lettering e projetos exclusivos. Peça seu orçamento.">
+<style>
+:root{--bg:#0c0a09;--card:#171412;--line:#2a2420;--gold:#c9a35c;--txt:#f3ede4;--mut:#b8ab98;--green:#25d366}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Georgia,'Times New Roman',serif}
+body{background:var(--bg);color:var(--txt)}
+.demo{background:var(--gold);color:#14100a;text-align:center;padding:8px;font-size:13px;font-family:Arial,sans-serif;font-weight:bold}
+header{position:sticky;top:0;background:rgba(12,10,9,.94);border-bottom:1px solid var(--line);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;z-index:10}
+.logo{font-size:20px;letter-spacing:2px}.logo b{color:var(--gold)}
+.cartbtn{background:none;border:1px solid var(--gold);color:var(--gold);padding:8px 14px;border-radius:30px;cursor:pointer;font-family:Arial,sans-serif}
+.hero{padding:70px 20px 50px;text-align:center;background:radial-gradient(ellipse at top,#241c14,#0c0a09 70%)}
+.hero h1{font-size:clamp(34px,7vw,58px);letter-spacing:3px}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--mut);margin:16px auto;max-width:560px;font-size:18px;font-style:italic}
+.cta{display:inline-block;background:var(--green);color:#06280f;padding:15px 32px;border-radius:40px;text-decoration:none;font-weight:bold;font-family:Arial,sans-serif}
+section{max-width:1100px;margin:auto;padding:50px 20px}
+h2{text-align:center;font-size:30px;letter-spacing:2px;margin-bottom:8px}
+.sub{text-align:center;color:var(--mut);margin-bottom:34px;font-family:Arial,sans-serif;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.card iframe{width:100%;height:430px;border:0;background:#000}
+.card .body{padding:18px}
+.card h3{font-size:20px;margin-bottom:6px}
+.card p{color:var(--mut);font-family:Arial,sans-serif;font-size:14px;line-height:1.5}
+.price{color:var(--gold);font-family:Arial,sans-serif;font-weight:bold;margin:12px 0}
+.add{width:100%;background:var(--gold);border:0;padding:13px;border-radius:10px;font-weight:bold;cursor:pointer;font-family:Arial,sans-serif}
+.add.sel{background:#3a322a;color:var(--gold)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;text-align:center}
+.step b{color:var(--gold);font-size:26px;display:block;margin-bottom:8px}
+.step p{color:var(--mut);font-family:Arial,sans-serif;font-size:14px;line-height:1.5}
+#agenda{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+.days,.times{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0}
+.chip{border:1px solid var(--line);background:#100d0b;color:var(--txt);padding:10px 16px;border-radius:30px;cursor:pointer;font-family:Arial,sans-serif}
+.chip.on{background:var(--gold);color:#14100a;font-weight:bold}
+.chip:disabled{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+input{width:100%;padding:14px;border-radius:10px;border:1px solid var(--line);background:#100d0b;color:var(--txt);font-family:Arial,sans-serif;margin:10px 0}
+.finish{width:100%;background:var(--green);border:0;padding:16px;border-radius:12px;font-weight:bold;font-size:16px;cursor:pointer;font-family:Arial,sans-serif}
+.finish:disabled{opacity:.4}
+#resumo{color:var(--mut);font-family:Arial,sans-serif;font-size:14px;text-align:center;margin:14px 0;line-height:1.6}
+footer{text-align:center;padding:40px 20px;color:var(--mut);font-family:Arial,sans-serif;font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--gold)}
+.float{position:fixed;right:18px;bottom:18px;background:var(--green);color:#06280f;padding:15px 22px;border-radius:40px;text-decoration:none;font-weight:bold;font-family:Arial,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+</style>
+</head>
+<body>
+<div class="demo">DEMONSTRAÇÃO Reis Web Digital — modelo premium de site</div>
+<header><div class="logo">JUNIO <b>VIANA</b> TATTOO</div><button class="cartbtn" onclick="document.getElementById('agenda').scrollIntoView({behavior:'smooth'})">Minha seleção (<span id="count">0</span>)</button></header>
+
+<div class="hero">
+<h1>TATTOO É <span>SENTIMENTO</span></h1>
+<p>Artes exclusivas em Águas Claras, Brasília. Cada projeto é criado para você, com encaixe anatômico e significado.</p>
+<a class="cta" href="#catalogo">Ver estilos e trabalhos</a>
+</div>
+
+<section id="catalogo">
+<h2>Estilos &amp; Trabalhos</h2>
+<p class="sub">Trabalhos reais do Instagram @juniorvianatattoo · valores sob consulta, cada arte é única</p>
+<div class="grid" id="grid"></div>
+</section>
+
+<section>
+<h2>Como funciona</h2>
+<p class="sub">Do primeiro contato à arte na pele</p>
+<div class="steps">
+<div class="step"><b>1</b><p>Você escolhe o estilo aqui no site e chama no WhatsApp com a ideia.</p></div>
+<div class="step"><b>2</b><p>Junio desenvolve uma arte exclusiva, pensada para a anatomia do seu corpo.</p></div>
+<div class="step"><b>3</b><p>Vocês fecham valor e data, e a sessão acontece no Studio Voraz Tattoo, em Águas Claras.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Monte seu pedido</h2>
+<p class="sub">Selecione os estilos acima, escolha dia e horário e finalize pelo WhatsApp</p>
+<div id="agenda">
+<div class="days" id="days"></div>
+<div class="times" id="times"></div>
+<input id="nome" placeholder="Seu nome">
+<div id="resumo">Nenhum estilo selecionado ainda.</div>
+<button class="finish" id="finish" disabled onclick="finalizar()">Finalizar pelo WhatsApp</button>
+</div>
+</section>
+
+<footer>
+<p><b>Junio Viana Tattoo</b> · Studio Voraz Tattoo — Águas Claras, Brasília/DF</p>
+<p style="margin-top:8px"><a href="https://www.instagram.com/juniorvianatattoo" target="_blank">@juniorvianatattoo</a> · <a href="https://wa.me/message/XY3NLQHGOBFCP1" target="_blank">Orçamentos no WhatsApp</a></p>
+<p style="margin-top:14px;font-size:12px">Site demonstrativo criado pela Reis Web Digital.</p>
+</footer>
+<a class="float" href="https://wa.me/message/XY3NLQHGOBFCP1" target="_blank">Orçamento</a>
+
+<script>
+const WA='5561993908935';
+const servicos=[
+{nome:'Fine Line & Floral Delicado',desc:'Traço fino, flores e movimento ajustado à anatomia. Estética clean e delicada.',post:'DcMlzddmTCx'},
+{nome:'Arte Exclusiva Floral',desc:'Projeto único criado a partir das suas ideias, cheio de estilo e delicadeza.',post:'DT6LBkdiQB6'},
+{nome:'Lettering',desc:'Escrita autoral com encaixe anatômico completo, para levar para a vida.',post:'DQDCElBCSCY'},
+{nome:'Fine Line + Mini Realismo',desc:'Delicadeza sem perder a imponência: animal e flores em traço fino com mini realismo.',post:'DFbc5HHJuW9'},
+{nome:'Mandala & Pontilhismo',desc:'Geometria, pontilhismo e mandalas com precisão e simetria.',post:'C2-vCfQpJZz'},
+{nome:'Realismo Preto e Cinza',desc:'Projetos em realismo preto e cinza, inclusive fechamentos e homenagens.',post:'DEYZ8X6JVuh'}
+];
+let sel=new Set(),dia=null,hora=null;
+const grid=document.getElementById('grid');
+servicos.forEach((s,i)=>{
+ const d=document.createElement('div');d.className='card';
+ d.innerHTML=`<iframe loading="lazy" src="https://www.instagram.com/p/${s.post}/embed" title="${s.nome}"></iframe><div class="body"><h3>${s.nome}</h3><p>${s.desc}</p><div class="price">Valor: consultar no WhatsApp</div><button class="add" id="add${i}" onclick="toggle(${i})">Quero esse estilo</button></div>`;
+ grid.appendChild(d);
+});
+function toggle(i){sel.has(i)?sel.delete(i):sel.add(i);const b=document.getElementById('add'+i);b.classList.toggle('sel',sel.has(i));b.textContent=sel.has(i)?'Selecionado ✓':'Quero esse estilo';atualiza();}
+const daysEl=document.getElementById('days'),timesEl=document.getElementById('times');
+const fmt=new Intl.DateTimeFormat('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'});
+for(let k=1;k<=8;k++){const d=new Date();d.setDate(d.getDate()+k);if(d.getDay()===0)continue;
+ const b=document.createElement('button');b.className='chip';b.textContent=fmt.format(d);
+ b.onclick=()=>{dia=fmt.format(d);[...daysEl.children].forEach(c=>c.classList.remove('on'));b.classList.add('on');horarios(k);atualiza();};
+ daysEl.appendChild(b);}
+function horarios(seed){timesEl.innerHTML='';hora=null;
+ ['10:00','13:00','15:00','17:00','19:00'].forEach((h,j)=>{const b=document.createElement('button');b.className='chip';b.textContent=h;
+ if((seed+j)%4===0)b.disabled=true;
+ b.onclick=()=>{hora=h;[...timesEl.children].forEach(c=>c.classList.remove('on'));b.classList.add('on');atualiza();};
+ timesEl.appendChild(b);});}
+function atualiza(){document.getElementById('count').textContent=sel.size;
+ const nomes=[...sel].map(i=>servicos[i].nome);
+ document.getElementById('resumo').textContent=nomes.length?('Selecionado: '+nomes.join(' + ')+(dia?' · '+dia:'')+(hora?' às '+hora:'')):'Nenhum estilo selecionado ainda.';
+ document.getElementById('finish').disabled=!(sel.size&&dia&&hora);}
+function finalizar(){const nome=document.getElementById('nome').value.trim();
+ const nomes=[...sel].map(i=>servicos[i].nome).join(', ');
+ const msg=`Olá, Junio! ${nome?'Meu nome é '+nome+'. ':''}Vi seu site e quero um orçamento de: ${nomes}. Prefiro ${dia} às ${hora}. Pode me passar os detalhes?`;
+ window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank');}
+</script>
+</body>
+</html>
