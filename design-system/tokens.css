@@ -1,0 +1,31 @@
+/* Reis Web Digital — Design Tokens
+   Base única de cores, tipografia, espaçamento, raios e sombras.
+   Temas por nicho sobrescrevem só as variáveis de cor/fonte. */
+:root{
+  /* espaçamento */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px; --sp-7:48px; --sp-8:64px;
+  /* raios */
+  --r-sm:10px; --r-md:16px; --r-lg:22px; --r-pill:999px;
+  /* sombras */
+  --shadow-card:0 10px 30px rgba(0,0,0,.18);
+  --shadow-pop:0 18px 50px rgba(0,0,0,.35);
+  /* tipografia */
+  --font-display:Georgia,'Times New Roman',serif;
+  --font-body:Arial,Helvetica,sans-serif;
+  --fs-hero:clamp(38px,7vw,68px);
+  --fs-h2:clamp(28px,4.5vw,42px);
+  --fs-body:17px; --fs-small:14px;
+  /* cores padrão (tema barbearia) */
+  --bg:#12100e; --surface:#1d1a16; --surface-2:#26211a; --line:#332c22;
+  --accent:#c9a45c; --accent-2:#e6c888; --on-accent:#171310;
+  --txt:#f3ede2; --mut:#b8ab94; --hero-txt:#f3ede2;
+  --whats:#25d366; --danger:#e0655a;
+  --maxw:1100px;
+}
+/* Temas por nicho: aplique data-theme no <html> ou num container */
+[data-theme="barbearia"]{--bg:#12100e;--surface:#1d1a16;--surface-2:#26211a;--line:#332c22;--accent:#c9a45c;--accent-2:#e6c888;--on-accent:#171310;--txt:#f3ede2;--mut:#b8ab94;--font-display:Georgia,serif}
+[data-theme="estetica"]{--bg:#faf5ef;--surface:#ffffff;--surface-2:#f3e9dd;--line:#e7d9c8;--accent:#b07d5a;--accent-2:#c99b78;--on-accent:#ffffff;--txt:#3d2c22;--mut:#8a7462;--hero-txt:#fff8f1;--font-display:Georgia,serif}
+[data-theme="tattoo"]{--bg:#0a0a0a;--surface:#161616;--surface-2:#1f1f1f;--line:#2e2a22;--accent:#d4af37;--accent-2:#f0d47a;--on-accent:#111111;--txt:#f5f1e6;--mut:#a89f8d;--font-display:Georgia,serif}
+[data-theme="loja"]{--bg:#fff7f9;--surface:#ffffff;--surface-2:#ffeef3;--line:#f3d3de;--accent:#d6336c;--accent-2:#f06595;--on-accent:#ffffff;--txt:#3a2230;--mut:#93707f;--hero-txt:#ffffff;--font-display:Arial,Helvetica,sans-serif}
+[data-theme="restaurante"]{--bg:#1a120b;--surface:#261a10;--surface-2:#322214;--line:#45301c;--accent:#e07a2f;--accent-2:#f2a65a;--on-accent:#1d1206;--txt:#f7ead9;--mut:#c4a888;--font-display:Georgia,serif}
+[data-theme="paisagismo"]{--bg:#f4f8f1;--surface:#ffffff;--surface-2:#e6f0dd;--line:#cfdfc2;--accent:#3e7d32;--accent-2:#5da24c;--on-accent:#ffffff;--txt:#22351d;--mut:#63755c;--hero-txt:#ffffff;--font-display:Arial,Helvetica,sans-serif}
