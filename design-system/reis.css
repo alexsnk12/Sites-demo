@@ -3,7 +3,7 @@
 body{font-family:var(--font-body);background:var(--bg);color:var(--txt);font-size:var(--fs-body);line-height:1.55}
 img{max-width:100%;display:block}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--sp-5)}
-section{padding:var(--sp-8) 0}
+section{padding:var(--sp-8) 0;scroll-margin-top:76px}
 h1,h2,h3{font-family:var(--font-display);line-height:1.1}
 h2{font-size:var(--fs-h2);margin-bottom:var(--sp-3)}
 .lead{color:var(--mut);max-width:640px;margin-bottom:var(--sp-6)}

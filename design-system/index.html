@@ -4,13 +4,13 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sistema de Design — Reis Web Digital</title>
 <meta name="description" content="Vitrine interna do sistema de design da Reis Web Digital: tokens, componentes e temas por nicho para demos premium.">
-<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="reis.css">
+<link rel="stylesheet" href="tokens.css?v=2"><link rel="stylesheet" href="reis.css?v=2">
 <style>.themebar{display:flex;flex-wrap:wrap;gap:8px;padding:16px 20px;border-bottom:1px solid var(--line)}
 .swatches{display:flex;gap:12px;flex-wrap:wrap}.sw{width:110px}.sw i{display:block;height:56px;border-radius:12px;border:1px solid var(--line)}.sw small{color:var(--mut)}</style>
 </head>
 <body>
 <header class="reis-header"><div class="reis-logo">REIS <b>DESIGN</b></div>
-<button class="reis-cartbtn" onclick="document.getElementById('agendar').scrollIntoView({behavior:'smooth'})">Selecionados <span id="reis-cart-count">0</span></button></header>
+<button type="button" class="reis-cartbtn" onclick="document.getElementById('agendar').scrollIntoView({behavior:'smooth'})">Selecionados <span id="reis-cart-count">0</span></button></header>
 
 <div class="themebar" id="themes"></div>
 
@@ -30,15 +30,15 @@
   <article class="reis-card"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=800&auto=format&fit=crop" alt="Serviço de exemplo">
     <div class="reis-card-body"><h3>Serviço premium</h3><p>Descrição curta do serviço, do jeito que o cliente anuncia.</p>
     <div class="reis-price">R$ 45 <small>valor de exemplo</small></div>
-    <button class="reis-add" data-name="Serviço premium" data-price="45">Adicionar</button></div></article>
+    <button type="button" class="reis-add" data-name="Serviço premium" data-price="45">Adicionar</button></div></article>
   <article class="reis-card"><img src="https://images.unsplash.com/photo-1521490878406-4a04ba0d0d3f?q=80&w=800&auto=format&fit=crop" alt="Serviço de exemplo">
     <div class="reis-card-body"><h3>Serviço completo</h3><p>Quando o cliente não passou preço, o card pede para consultar.</p>
     <div class="reis-price">Consultar no WhatsApp</div>
-    <button class="reis-add" data-name="Serviço completo">Adicionar</button></div></article>
+    <button type="button" class="reis-add" data-name="Serviço completo">Adicionar</button></div></article>
   <article class="reis-card"><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?q=80&w=800&auto=format&fit=crop" alt="Serviço de exemplo">
     <div class="reis-card-body"><h3>Combo</h3><p>Foto real do trabalho do cliente sempre que houver.</p>
     <div class="reis-price">R$ 65 <small>valor de exemplo</small></div>
-    <button class="reis-add" data-name="Combo" data-price="65">Adicionar</button></div></article>
+    <button type="button" class="reis-add" data-name="Combo" data-price="65">Adicionar</button></div></article>
 </div></div></section>
 
 <section id="agendar"><div class="wrap"><h2>Agendamento</h2>
@@ -48,7 +48,8 @@
 <h3 style="margin-top:32px">Escolha o dia</h3><div class="reis-days" id="reis-days"></div>
 <h3>Escolha o horário</h3><div class="reis-times" id="reis-times"></div>
 <input class="reis-input" id="reis-name" placeholder="Seu nome">
-<button class="reis-btn" id="reis-finish" disabled>Finalizar pelo WhatsApp</button>
+<button type="button" class="reis-btn" id="reis-finish" disabled>Finalizar pelo WhatsApp</button>
+<p class="lead" id="reis-finish-hint" style="margin-top:12px"></p>
 </div></section>
 
 <section><div class="wrap"><h2>Como funciona</h2><div class="reis-steps">
@@ -60,7 +61,7 @@
 <footer class="reis-footer"><div class="wrap">Reis Web Digital — sistema de design interno · Brasília/DF</div></footer>
 <a class="reis-whats" href="#" target="_blank" rel="noopener">WhatsApp</a>
 <div class="reis-demo-tag">Vitrine interna Reis Web Digital</div>
-<script src="reis.js"></script>
+<script src="reis.js?v=2"></script>
 <script>
 var temas=['barbearia','estetica','tattoo','loja','restaurante','paisagismo'];
 var bar=document.getElementById('themes');
@@ -71,6 +72,6 @@ function swatches(){var cs=getComputedStyle(document.documentElement);
 document.getElementById('swatches').innerHTML=['--bg','--surface','--accent','--accent-2','--txt','--mut'].map(function(v){
 return '<div class="sw"><i style="background:'+cs.getPropertyValue(v)+'"></i><small>'+v+'</small></div>'}).join('');}
 swatches();
-Reis.init({whats:'5500000000000',negocio:'Reis Web Digital (demonstração)'});
+Reis.init({demo:true,negocio:'Reis Web Digital (demonstração)'});
 </script>
 </body></html>
