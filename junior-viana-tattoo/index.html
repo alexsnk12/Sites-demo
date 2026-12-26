@@ -55,6 +55,7 @@ footer a{color:var(--gold)}
 <div class="hero">
 <h1>TATTOO É <span>SENTIMENTO</span></h1>
 <p>Artes exclusivas em Águas Claras, Brasília. Cada projeto é criado para você, com encaixe anatômico e significado.</p>
+<p style="font-size:15px">Atendimento com horário flexível, a combinar pelo WhatsApp.</p>
 <a class="cta" href="#catalogo">Ver estilos e trabalhos</a>
 </div>
 
@@ -70,19 +71,23 @@ footer a{color:var(--gold)}
 <div class="steps">
 <div class="step"><b>1</b><p>Você escolhe o estilo aqui no site e chama no WhatsApp com a ideia.</p></div>
 <div class="step"><b>2</b><p>Junio desenvolve uma arte exclusiva, pensada para a anatomia do seu corpo.</p></div>
-<div class="step"><b>3</b><p>Vocês fecham valor e data, e a sessão acontece no Studio Voraz Tattoo, em Águas Claras.</p></div>
+<div class="step"><b>3</b><p>Vocês fecham valor, dia e horário — atendimento flexível, a combinar pelo WhatsApp — e a sessão acontece no Studio Voraz Tattoo, em Águas Claras.</p></div>
 </div>
 </section>
 
 <section>
 <h2>Monte seu pedido</h2>
-<p class="sub">Selecione os estilos acima, escolha dia e horário e finalize pelo WhatsApp</p>
+<p class="sub">Selecione os estilos acima, proponha um dia e horário e finalize pelo WhatsApp. Atendimento com horário flexível, a combinar pelo WhatsApp — sem horário fixo de funcionamento.</p>
 <div id="agenda">
+<p class="sub" style="margin-bottom:0">Qual dia você prefere?</p>
 <div class="days" id="days"></div>
-<div class="times" id="times"></div>
+<label for="hora" style="display:block;text-align:center;color:var(--mut);font-family:Arial,sans-serif;font-size:14px">Horário que você prefere (a combinar)</label>
+<input id="hora" type="time" onchange="horaProposta()">
+<label style="display:flex;gap:8px;justify-content:center;align-items:center;color:var(--mut);font-family:Arial,sans-serif;font-size:14px"><input id="qualquer" type="checkbox" style="width:auto;margin:0" onchange="horaProposta()"> Qualquer horário nesse dia</label>
 <input id="nome" placeholder="Seu nome">
 <div id="resumo">Nenhum estilo selecionado ainda.</div>
 <button class="finish" id="finish" disabled onclick="finalizar()">Finalizar pelo WhatsApp</button>
+<div id="dica" style="color:var(--mut);font-family:Arial,sans-serif;font-size:13px;text-align:center;margin-top:10px">Escolha um estilo para começar.</div>
 </div>
 </section>
 
@@ -111,24 +116,21 @@ servicos.forEach((s,i)=>{
  grid.appendChild(d);
 });
 function toggle(i){sel.has(i)?sel.delete(i):sel.add(i);const b=document.getElementById('add'+i);b.classList.toggle('sel',sel.has(i));b.textContent=sel.has(i)?'Selecionado ✓':'Quero esse estilo';atualiza();}
-const daysEl=document.getElementById('days'),timesEl=document.getElementById('times');
+const daysEl=document.getElementById('days');
 const fmt=new Intl.DateTimeFormat('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'});
-for(let k=1;k<=8;k++){const d=new Date();d.setDate(d.getDate()+k);if(d.getDay()===0)continue;
+for(let k=1;k<=8;k++){const d=new Date();d.setDate(d.getDate()+k);
  const b=document.createElement('button');b.className='chip';b.textContent=fmt.format(d);
- b.onclick=()=>{dia=fmt.format(d);[...daysEl.children].forEach(c=>c.classList.remove('on'));b.classList.add('on');horarios(k);atualiza();};
+ b.onclick=()=>{dia=fmt.format(d);[...daysEl.children].forEach(c=>c.classList.remove('on'));b.classList.add('on');atualiza();};
  daysEl.appendChild(b);}
-function horarios(seed){timesEl.innerHTML='';hora=null;
- ['10:00','13:00','15:00','17:00','19:00'].forEach((h,j)=>{const b=document.createElement('button');b.className='chip';b.textContent=h;
- if((seed+j)%4===0)b.disabled=true;
- b.onclick=()=>{hora=h;[...timesEl.children].forEach(c=>c.classList.remove('on'));b.classList.add('on');atualiza();};
- timesEl.appendChild(b);});}
+function horaProposta(){const q=document.getElementById('qualquer').checked;const h=document.getElementById('hora');h.disabled=q;hora=q?'qualquer horário':(h.value||null);atualiza();}
 function atualiza(){document.getElementById('count').textContent=sel.size;
  const nomes=[...sel].map(i=>servicos[i].nome);
- document.getElementById('resumo').textContent=nomes.length?('Selecionado: '+nomes.join(' + ')+(dia?' · '+dia:'')+(hora?' às '+hora:'')):'Nenhum estilo selecionado ainda.';
- document.getElementById('finish').disabled=!(sel.size&&dia&&hora);}
+ document.getElementById('resumo').textContent=nomes.length?('Selecionado: '+nomes.join(' + ')+(dia?' · '+dia:'')+(hora?(hora==='qualquer horário'?' · qualquer horário':' · horário proposto: '+hora):'')):'Nenhum estilo selecionado ainda.';
+ document.getElementById('finish').disabled=!(sel.size&&dia&&hora);
+ document.getElementById('dica').textContent=!sel.size?'Escolha um estilo para começar.':!dia?'Agora escolha o dia que você prefere.':!hora?'Agora proponha um horário ou marque “qualquer horário”.':'Tudo pronto — o horário final é combinado pelo WhatsApp.';}
 function finalizar(){const nome=document.getElementById('nome').value.trim();
  const nomes=[...sel].map(i=>servicos[i].nome).join(', ');
- const msg=`Olá, Junio! ${nome?'Meu nome é '+nome+'. ':''}Vi seu site e quero um orçamento de: ${nomes}. Prefiro ${dia} às ${hora}. Pode me passar os detalhes?`;
+ const msg=`Olá, Junio! ${nome?'Meu nome é '+nome+'. ':''}Vi seu site e quero um orçamento de: ${nomes}. Prefiro ${dia}, ${hora==='qualquer horário'?'em qualquer horário':'por volta das '+hora} (horário flexível, a combinar). Pode me passar os detalhes e o valor?`;
  window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank');}
 </script>
 </body>
