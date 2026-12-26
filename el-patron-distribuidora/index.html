@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="restaurante">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Patron Distribuidora — Taguatinga Sul</title>
+<meta name="description" content="Cervejas, whisky, combos, essências e carvão em Taguatinga Sul. Monte seu pedido e finalize pelo WhatsApp.">
+<link rel="stylesheet" href="tokens.css?v=1"><link rel="stylesheet" href="reis.css?v=1">
+<style>.embed{width:100%;height:430px;border:0;background:#fff}.qty{display:flex;gap:8px;align-items:center}.qty button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);color:var(--txt);cursor:pointer;font-weight:bold}.age{display:inline-block;border:2px solid var(--accent);color:var(--accent-2);border-radius:50%;width:44px;height:44px;line-height:40px;text-align:center;font-weight:bold;margin-left:10px;vertical-align:middle}</style>
+</head>
+<body>
+<header class="reis-header"><div class="reis-logo">EL <b>PATRON</b></div>
+<button type="button" class="reis-cartbtn" onclick="document.getElementById('pedido').scrollIntoView({behavior:'smooth'})">Pedido <span id="reis-cart-count">0</span></button></header>
+
+<div class="reis-hero" style="background:radial-gradient(circle at 80% 20%,#5a3410,#1a120b 65%)">
+<div class="reis-hero-in"><span class="reis-badge">TAGUATINGA SUL · BRASÍLIA/DF</span><span class="age">18+</span>
+<h1>Referência em qualidade e <em>preço baixo</em></h1>
+<p>Cervejas, whisky, combos, essências e carvão. Monte seu pedido no catálogo e finalize pelo WhatsApp, sem ligação e sem espera.</p>
+<a class="reis-btn" href="#catalogo">Ver catálogo</a></div></div>
+
+<section id="catalogo"><div class="wrap"><h2>Catálogo</h2>
+<p class="lead">Produtos e preços anunciados no Instagram da loja. Pagamento no cartão, dinheiro e Pix. Venda somente para maiores de 18 anos.</p>
+<div class="reis-grid" id="grid"></div></div></section>
+
+<section><div class="wrap"><h2>Também tem na loja</h2>
+<p class="lead">Categorias anunciadas pela El Patron — valores e disponibilidade a consultar no WhatsApp.</p>
+<div class="reis-grid" id="cats"></div></div></section>
+
+<section id="pedido"><div class="wrap"><h2>Seu pedido</h2>
+<p class="lead">Confira os itens, escolha como prefere receber e finalize pelo WhatsApp.</p>
+<div class="reis-cart"><h3>Itens selecionados</h3><ul id="reis-cart-items"></ul>
+<div class="total"><span>Total</span><span id="reis-cart-total">R$ 0,00</span></div></div>
+<h3 style="margin-top:32px">Como você prefere?</h3>
+<div class="reis-days" id="forma">
+<button type="button" class="reis-chip" data-v="Retirada na loja">Retirada na loja</button>
+<button type="button" class="reis-chip" data-v="A combinar pelo WhatsApp">A combinar pelo WhatsApp</button></div>
+<input class="reis-input" id="reis-name" placeholder="Seu nome">
+<button type="button" class="reis-btn" id="reis-finish" disabled>Finalizar pelo WhatsApp</button>
+<p class="lead" id="reis-finish-hint" style="margin-top:12px"></p>
+</div></section>
+
+<section><div class="wrap"><h2>Como funciona</h2><div class="reis-steps">
+<div class="reis-step"><b class="num">1</b><h3>Escolha</h3><p>Monte o pedido no catálogo, com foto e preço.</p></div>
+<div class="reis-step"><b class="num">2</b><h3>Confira</h3><p>Ajuste as quantidades e veja o total na hora.</p></div>
+<div class="reis-step"><b class="num">3</b><h3>Finalize</h3><p>O pedido chega pronto no WhatsApp da loja.</p></div>
+</div></div></section>
+
+<footer class="reis-footer"><div class="wrap">El Patron Distribuidora · Taguatinga Sul, Brasília/DF · <a href="https://www.instagram.com/elpatrondistri" style="color:var(--accent-2)">@elpatrondistri</a><br>Proibida a venda de bebidas alcoólicas para menores de 18 anos.</div></footer>
+<a class="reis-whats" href="#pedido">WhatsApp</a>
+<div class="reis-demo-tag">Demonstração Reis Web Digital</div>
+<script>
+var produtos=[
+{n:'Heineken Shot — pack com 6 (250ml)',d:'A queridinha da loja e campeã de vendas.',p:32,post:'Dg0Zvsqz36f'},
+{n:'Cerveja Coronita — pack com 6 (210ml)',d:'Pack gelado pra reunir a galera.',p:35,post:'Dg0b2RSTdtV'},
+{n:'Amstel Ultra — pack com 6 (275ml)',d:'Leve e refrescante, direto da distribuidora.',p:35,post:'Dg0bnbkzj1M'},
+{n:'Ice 51 — pack com 6',d:'Sabores kiwi, limão e morango com laranja.',p:40,post:'Dg0Amsnzssb'},
+{n:'Skol Beats Pink Lemonade — caixa com 8',d:'Caixa fechada pra festa não parar.',p:45,post:'Dg0AURlzlYe'},
+{n:'Cerveja Original — caixa com 15 (269ml)',d:'Caixa completa pra churrasco e resenha.',p:52,post:'DQubPUDj_ps'},
+{n:'Copão de Whisky',d:'Dose de whisky, gelo de coco e Red Bull. Opção com Monster e gelo de sabor. Valor a partir de R$ 25,00.',p:25,post:null,reel:'DDz5sD3Sywp'}
+];
+var categorias=['Whisky','Combos','Essências','Carvão'];
+var cart={},forma=null;
+var fmt=function(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})};
+var grid=document.getElementById('grid');
+produtos.forEach(function(it,i){
+ var media=it.post?'<iframe class="embed" loading="lazy" src="https://www.instagram.com/p/'+it.post+'/embed" title="'+it.n+'"></iframe>'
+  :'<iframe class="embed" loading="lazy" src="https://www.instagram.com/reel/'+it.reel+'/embed" title="'+it.n+'"></iframe>';
+ var el=document.createElement('article');el.className='reis-card';
+ el.innerHTML=media+'<div class="reis-card-body"><h3>'+it.n+'</h3><p>'+it.d+'</p><div class="reis-price">'+fmt(it.p)+'</div><button type="button" class="reis-add" data-i="'+i+'">Adicionar</button></div>';
+ grid.appendChild(el);});
+var cats=document.getElementById('cats');
+categorias.forEach(function(c){
+ var el=document.createElement('article');el.className='reis-card';
+ el.innerHTML='<div class="reis-card-body"><h3>'+c+'</h3><p>Consulte marcas, valores e disponibilidade.</p><div class="reis-price">Consultar no WhatsApp</div><button type="button" class="reis-add" data-cat="'+c+'">Adicionar ao pedido</button></div>';
+ cats.appendChild(el);});
+function render(){
+ var keys=Object.keys(cart).filter(function(k){return cart[k]>0});
+ var count=keys.reduce(function(s,k){return s+cart[k]},0);
+ document.getElementById('reis-cart-count').textContent=count;
+ var box=document.getElementById('reis-cart-items');
+ box.innerHTML=keys.length?keys.map(function(k){
+   var price=k.indexOf('cat:')===0?null:produtos[+k].p;
+   var name=k.indexOf('cat:')===0?k.slice(4)+' (consultar)':produtos[+k].n;
+   return '<li><span>'+name+'</span><span class="qty"><button type="button" data-dec="'+k+'">−</button>'+cart[k]+'<button type="button" data-inc="'+k+'">+</button></span><span>'+(price!=null?fmt(price*cart[k]):'consultar')+'</span></li>';
+ }).join(''):'<li class="reis-empty">Nenhum item selecionado ainda.</li>';
+ var sum=keys.reduce(function(s,k){return s+(k.indexOf('cat:')===0?0:produtos[+k].p*cart[k])},0);
+ var hasConsult=keys.some(function(k){return k.indexOf('cat:')===0});
+ document.getElementById('reis-cart-total').textContent=hasConsult?fmt(sum)+' + itens a consultar':fmt(sum);
+ box.querySelectorAll('[data-inc]').forEach(function(b){b.onclick=function(){cart[b.dataset.inc]++;render()}});
+ box.querySelectorAll('[data-dec]').forEach(function(b){b.onclick=function(){cart[b.dataset.dec]--;render()}});
+ var btn=document.getElementById('reis-finish');
+ btn.disabled=!(count&&forma);
+ document.getElementById('reis-finish-hint').textContent=!count?'Escolha um item no catálogo para liberar o pedido.':!forma?'Agora escolha como prefere receber.':'Tudo pronto — toque em finalizar.';
+}
+document.querySelectorAll('.reis-add').forEach(function(b){
+ b.onclick=function(){
+  var k=b.dataset.cat?'cat:'+b.dataset.cat:b.dataset.i;
+  cart[k]=(cart[k]||0)+1;b.classList.add('added');b.textContent='Adicionado ✓ ('+cart[k]+')';render();
+ };});
+document.querySelectorAll('#forma .reis-chip').forEach(function(b){
+ b.onclick=function(){forma=b.dataset.v;
+  document.querySelectorAll('#forma .reis-chip').forEach(function(c){c.classList.toggle('sel',c===b)});render();};});
+document.getElementById('reis-finish').onclick=function(){
+ var keys=Object.keys(cart).filter(function(k){return cart[k]>0});
+ var linhas=keys.map(function(k){
+  return k.indexOf('cat:')===0?'• '+cart[k]+'x '+k.slice(4)+' — consultar valor'
+   :'• '+cart[k]+'x '+produtos[+k].n+' — '+fmt(produtos[+k].p*cart[k]);}).join('\n');
+ var nome=document.getElementById('reis-name').value;
+ var msg='Olá, El Patron Distribuidora! Quero fazer um pedido:\n'+linhas+'\nTotal: '+document.getElementById('reis-cart-total').textContent+'\nForma: '+forma+(nome?'\nNome: '+nome:'');
+ alert('Demonstração Reis Web Digital\n\nNo site da loja, este botão abre o WhatsApp dela com esta mensagem pronta:\n\n'+msg);
+};
+render();
+</script>
+</body></html>
