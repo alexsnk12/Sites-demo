@@ -5,7 +5,7 @@
 <title>El Patron Distribuidora — Taguatinga Sul</title>
 <meta name="description" content="Cervejas, whisky, combos, essências e carvão em Taguatinga Sul. Monte seu pedido e finalize pelo WhatsApp.">
 <link rel="stylesheet" href="tokens.css?v=1"><link rel="stylesheet" href="reis.css?v=1">
-<style>.foto{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;height:220px;text-decoration:none;text-align:center;padding:20px;background:radial-gradient(circle at 80% 15%,#7a4a16,#241407 70%)}.foto b{color:#f5c66b;font-size:22px;line-height:1.25}.foto span{color:#fff;border:1px solid #f5c66b;border-radius:999px;padding:7px 14px;font-size:14px}.qty{display:flex;gap:8px;align-items:center}.qty button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);color:var(--txt);cursor:pointer;font-weight:bold}.age{display:inline-block;border:2px solid var(--accent);color:var(--accent-2);border-radius:50%;width:44px;height:44px;line-height:40px;text-align:center;font-weight:bold;margin-left:10px;vertical-align:middle}</style>
+<style>.foto{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;height:220px;text-decoration:none;text-align:center;padding:20px;background:radial-gradient(circle at 80% 15%,#7a4a16,#241407 70%)}.foto b{color:#f5c66b;font-size:22px;line-height:1.25}.foto span{color:#fff;border:1px solid #f5c66b;border-radius:999px;padding:7px 14px;font-size:14px}.qty{display:flex;gap:8px;align-items:center}.qty button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);color:var(--txt);cursor:pointer;font-weight:bold}.age{display:inline-block;border:2px solid var(--accent);color:var(--accent-2);border-radius:50%;width:44px;height:44px;line-height:40px;text-align:center;font-weight:bold;margin-left:10px;vertical-align:middle}.instagram-media{margin:0!important;min-width:0!important;width:100%!important;background:#fff}.instagram-media iframe{max-width:100%!important}</style>
 </head>
 <body>
 <header class="reis-header"><div class="reis-logo">EL <b>PATRON</b></div>
@@ -63,7 +63,7 @@ var fmt=function(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'
 var grid=document.getElementById('grid');
 produtos.forEach(function(it,i){
  var url=it.post?'https://www.instagram.com/p/'+it.post+'/':'https://www.instagram.com/reel/'+it.reel+'/';
- var media='<a class="foto" href="'+url+'" target="_blank" rel="noopener"><b>'+it.n+'</b><span>Ver foto no Instagram \u2197</span></a>';
+ var media='<blockquote class="instagram-media" data-instgrm-permalink="'+url+'" data-instgrm-version="14"><a class="foto" href="'+url+'" target="_blank" rel="noopener"><b>'+it.n+'</b><span>Ver foto no Instagram \u2197</span></a></blockquote>';
  var el=document.createElement('article');el.className='reis-card';
  el.innerHTML=media+'<div class="reis-card-body"><h3>'+it.n+'</h3><p>'+it.d+'</p><div class="reis-price">'+fmt(it.p)+'</div><button type="button" class="reis-add" data-i="'+i+'">Adicionar</button></div>';
  grid.appendChild(el);});
@@ -109,5 +109,7 @@ document.getElementById('reis-finish').onclick=function(){
  alert('Demonstração Reis Web Digital\n\nNo site da loja, este botão abre o WhatsApp dela com esta mensagem pronta:\n\n'+msg);
 };
 render();
+if(window.instgrm&&window.instgrm.Embeds){window.instgrm.Embeds.process();}
 </script>
+<script async src="https://www.instagram.com/embed.js"></script>
 </body></html>
