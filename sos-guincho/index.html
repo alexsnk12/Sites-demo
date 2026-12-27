@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SOS Guincho — Socorro rodoviário 24h em Brasília/DF</title>
+<meta name="description" content="Chame guincho, bateria, pneu ou abastecimento em Brasília/DF pelo mapa, com estimativa de preço e tempo de chegada.">
+<link rel="stylesheet" href="assets/hatch-maps.css?v=1">
+<style>
+:root{--ink:#0b1220;--muted:#5b6b82;--line:#e6ebf2;--brand:#f5b301;--brand2:#ffcf3f;--dark:#0d1526;--red:#e03131;--green:#12b76a;--blue:#1565d8;--radius:22px;--shadow:0 18px 50px rgba(8,15,30,.28)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#dfe7f0}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,textarea{font:inherit}
+#app{position:relative;height:100dvh;max-width:560px;margin:0 auto;overflow:hidden;background:#e8eef5;box-shadow:0 0 60px rgba(0,0,0,.18)}
+#map{position:absolute;inset:0;height:100%}
+#mapFallback{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:28px;background:linear-gradient(160deg,#16263f,#0d1526);color:#fff}
+#mapFallback.show{display:grid}
+.topbar{position:absolute;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 14px 10px;pointer-events:none}
+.logo{pointer-events:auto;display:flex;align-items:center;gap:10px;background:rgba(13,21,38,.94);color:#fff;border-radius:16px;padding:9px 14px 9px 10px;box-shadow:var(--shadow)}
+.logoMark{width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,var(--brand2),var(--brand));display:grid;place-items:center;color:#231a00}
+.logo b{font-size:17px;letter-spacing:.2px;display:block;line-height:1.05}
+.logo span{font-size:11.5px;color:#c8d3e4}
+.spacer{flex:1}
+.pill{pointer-events:auto;display:flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:9px 13px;font-size:13px;font-weight:700;box-shadow:0 8px 24px rgba(8,15,30,.18)}
+.dotLive{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(18,183,106,.18)}
+.fabCol{position:absolute;right:14px;z-index:30;display:flex;flex-direction:column;gap:10px;bottom:calc(var(--sheetH,300px) + 16px);transition:bottom .35s ease}
+.fab{width:50px;height:50px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 10px 26px rgba(8,15,30,.25);color:var(--ink)}
+.fab.emergency{background:var(--red);color:#fff;font-weight:900;font-size:11px;letter-spacing:.4px}
+.fab:active{transform:scale(.94)}
+.pinUser{width:22px;height:22px;border-radius:50%;background:var(--blue);border:4px solid #fff;box-shadow:0 0 0 10px rgba(21,101,216,.22),0 6px 16px rgba(0,0,0,.3)}
+.pinTruck{width:42px;height:42px;border-radius:50% 50% 50% 6px;transform:rotate(-45deg);background:var(--dark);border:3px solid var(--brand);display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.pinTruck svg{transform:rotate(45deg);color:var(--brand2)}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:40;background:#fff;border-radius:26px 26px 0 0;box-shadow:var(--shadow);padding:10px 18px calc(18px + env(safe-area-inset-bottom));max-height:78dvh;overflow-y:auto;overscroll-behavior:contain}
+.grab{width:44px;height:5px;border-radius:99px;background:#d7dee8;margin:2px auto 14px}
+.locRow{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.locDot{width:12px;height:12px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 5px rgba(21,101,216,.15);flex:none;margin-left:4px}
+.locRow small{display:block;color:var(--muted);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.6px}
+.locRow b{font-size:16px}
+.locBtn{margin-left:auto;color:var(--blue);font-weight:800;font-size:13.5px;padding:8px 4px}
+h1{font-size:22px;margin:16px 0 4px;letter-spacing:-.3px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+.svc{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 12px;border:2px solid var(--line);border-radius:18px;margin-bottom:10px;background:#fff;transition:.15s}
+.svc:active{transform:scale(.99)}
+.svc.sel{border-color:var(--ink);background:#fffdf4}
+.svcIcon{width:54px;height:54px;flex:none;border-radius:16px;display:grid;place-items:center}
+.svc b{font-size:16.5px;display:block}
+.svc p{margin:2px 0 0;color:var(--muted);font-size:13.5px;line-height:1.35}
+.svcRight{margin-left:auto;text-align:right;flex:none}
+.svcRight b{font-size:16px}
+.svcRight span{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.cta{width:100%;background:var(--ink);color:#fff;border-radius:16px;padding:17px;font-size:16.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px}
+.cta:disabled{background:#c3ccd9;cursor:not-allowed}
+.cta.amber{background:linear-gradient(145deg,var(--brand2),var(--brand));color:#231a00}
+.hint{text-align:center;color:var(--muted);font-size:13px;margin:10px 0 0;min-height:18px}
+.back{display:flex;align-items:center;gap:6px;font-weight:800;color:var(--ink);padding:6px 0;font-size:15px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:13px;font-weight:800;margin-bottom:6px}
+.field input,.field textarea{width:100%;border:2px solid var(--line);border-radius:14px;padding:14px;font-size:16px;background:#fbfcfe;outline:none}
+.field input:focus,.field textarea:focus{border-color:var(--ink);background:#fff}
+.field .err{border-color:var(--red)!important}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.estimate{display:flex;gap:10px;margin:14px 0}
+.estBox{flex:1;background:#f4f7fb;border-radius:16px;padding:14px;text-align:center}
+.estBox small{display:block;color:var(--muted);font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.6px}
+.estBox b{font-size:19px}
+.demoTag{display:inline-block;background:#fff3d6;color:#8a6100;border:1px solid #f2d492;font-size:11.5px;font-weight:800;border-radius:999px;padding:4px 10px;vertical-align:middle}
+.searching{text-align:center;padding:18px 0 8px}
+.radar{width:110px;height:110px;margin:6px auto 18px;border-radius:50%;position:relative;background:radial-gradient(circle,rgba(245,179,1,.35) 0 18%,rgba(245,179,1,.16) 19% 42%,rgba(245,179,1,.07) 43% 68%,transparent 69%);display:grid;place-items:center}
+.radar::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(245,179,1,.5);animation:pulse 1.6s ease-out infinite}
+@keyframes pulse{from{transform:scale(.55);opacity:1}to{transform:scale(1.25);opacity:0}}
+.driverCard{display:flex;gap:14px;align-items:center;border:2px solid var(--line);border-radius:20px;padding:16px;margin:14px 0}
+.avatar{width:62px;height:62px;border-radius:50%;background:linear-gradient(145deg,#24344f,#0d1526);color:var(--brand2);display:grid;place-items:center;font-weight:900;font-size:21px;flex:none}
+.driverCard b{font-size:17px}
+.driverCard p{margin:3px 0 0;color:var(--muted);font-size:13.5px;line-height:1.45}
+.plate{margin-left:auto;text-align:center;flex:none}
+.plate span{display:block;border:2px solid var(--ink);border-radius:8px;padding:5px 9px;font-weight:900;letter-spacing:1px;font-size:14px;background:#fff}
+.plate small{color:var(--muted);font-size:11px}
+.steps{margin:16px 0 4px}
+.step{display:flex;gap:12px;align-items:flex-start;padding:7px 0;color:var(--muted);font-size:14.5px}
+.step i{width:24px;height:24px;flex:none;border-radius:50%;border:2px solid #d7dee8;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:900;background:#fff}
+.step.done{color:var(--ink)}
+.step.done i{background:var(--green);border-color:var(--green);color:#fff}
+.step.now{color:var(--ink);font-weight:700}
+.step.now i{border-color:var(--brand);background:#fff7dd}
+.progress{height:8px;background:#edf1f6;border-radius:99px;overflow:hidden;margin:12px 0 4px}
+.progress div{height:100%;background:linear-gradient(90deg,var(--brand),var(--green));border-radius:99px;transition:width .8s ease}
+.rowBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.ghost{border:2px solid var(--line);border-radius:16px;padding:15px;font-weight:800;background:#fff}
+.ghost.danger{color:var(--red);border-color:#f6caca}
+.modal{position:fixed;inset:0;z-index:80;background:rgba(8,13,24,.55);display:none;place-items:end center}
+.modal.show{display:grid}
+.modalCard{background:#fff;width:100%;max-width:560px;border-radius:26px 26px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));max-height:86dvh;overflow:auto}
+.modalCard h2{margin:0 0 6px;font-size:21px}
+.modalCard p{color:var(--muted);line-height:1.5;font-size:14.5px}
+.bigBtn{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:2px solid var(--line);border-radius:18px;padding:16px;margin-top:12px;background:#fff}
+.bigBtn b{font-size:16px;display:block}
+.bigBtn span{color:var(--muted);font-size:13.5px}
+.msgBox{background:#f4f7fb;border-radius:16px;padding:16px;white-space:pre-wrap;font-size:14.5px;line-height:1.55;margin-top:12px}
+.toast{position:absolute;left:50%;transform:translate(-50%,20px);bottom:calc(var(--sheetH,300px) + 22px);z-index:90;background:var(--ink);color:#fff;border-radius:14px;padding:13px 18px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;max-width:88%;text-align:center;box-shadow:var(--shadow)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.hidden{display:none!important}
+.attrib{position:absolute;left:10px;bottom:calc(var(--sheetH,300px) + 8px);z-index:20;font-size:10.5px;color:#42526a;background:rgba(255,255,255,.75);padding:2px 7px;border-radius:6px}
+@media(min-width:700px){.sheet{border-radius:26px;margin:0 14px 14px}.modalCard{border-radius:26px;margin-bottom:18px}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="map" aria-label="Mapa de Brasília"></div>
+  <div id="mapFallback"><div><h2>Mapa indisponível neste aparelho</h2><p>Sem problema: você ainda pode escolher o serviço abaixo e chamar o socorro em Brasília/DF.</p></div></div>
+
+  <header class="topbar">
+    <div class="logo">
+      <div class="logoMark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h2l2-6h7v6h2"/><path d="M14 11l4 3h3v3h-2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 17h6"/></svg></div>
+      <div><b>SOS Guincho</b><span>Socorro rodoviário 24h</span></div>
+    </div>
+    <div class="spacer"></div>
+    <div class="pill"><span class="dotLive"></span><span id="cityPill">Brasília, DF</span></div>
+  </header>
+
+  <div class="fabCol">
+    <button type="button" class="fab emergency" id="btnEmergency" aria-label="Emergência">SOS</button>
+    <button type="button" class="fab" id="btnGps" aria-label="Usar minha localização">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="7.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+    </button>
+  </div>
+  <div class="attrib">Mapa: Meta · © OpenStreetMap contributors</div>
+
+  <section class="sheet" id="sheet">
+    <div class="grab"></div>
+
+    <!-- ESTADO 1: SERVIÇOS -->
+    <div id="stateServices">
+      <div class="locRow">
+        <span class="locDot"></span>
+        <div><small>Você está em</small><b id="locLabel">Brasília, DF</b></div>
+        <button type="button" class="locBtn" id="btnLocate">Usar meu GPS</button>
+      </div>
+      <h1>Precisa de socorro?</h1>
+      <p class="sub">Escolha o serviço. <span id="nearbyTxt">Prestadores por perto em Brasília e região.</span></p>
+      <div id="svcList"></div>
+      <button type="button" class="cta amber" id="btnContinue" disabled>Continuar</button>
+      <p class="hint" id="hintServices">Toque em um serviço para continuar</p>
+    </div>
+
+    <!-- ESTADO 2: FORMULÁRIO -->
+    <div id="stateForm" class="hidden">
+      <button type="button" class="back" id="btnBackForm">← Voltar</button>
+      <h1 id="formTitle">Solicitar guincho</h1>
+      <p class="sub" id="formSub">Preencha rapidinho para o prestador te encontrar.</p>
+      <div class="estimate">
+        <div class="estBox"><small>Estimativa</small><b id="estPrice">R$ 150</b></div>
+        <div class="estBox"><small>Chegada</small><b id="estEta">15–30 min</b></div>
+        <div class="estBox"><small>Atendimento</small><b>24 horas</b></div>
+      </div>
+      <div class="field"><label for="fName">Seu nome</label><input id="fName" autocomplete="name" placeholder="Ex.: Alex"></div>
+      <div class="grid2">
+        <div class="field"><label for="fPhone">Telefone / WhatsApp</label><input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(61) 99999-9999"></div>
+        <div class="field"><label for="fPlate">Veículo e placa</label><input id="fPlate" placeholder="Ex.: Gol · ABC1D23"></div>
+      </div>
+      <div class="field hidden" id="destWrap"><label for="fDest">Para onde levar o veículo?</label><input id="fDest" placeholder="Ex.: Oficina no Setor de Indústrias, Taguatinga"></div>
+      <div class="field"><label for="fObs">Observação (opcional)</label><textarea id="fObs" rows="2" placeholder="Ex.: estou no acostamento, perto do posto"></textarea></div>
+      <button type="button" class="cta" id="btnRequest">Chamar socorro agora</button>
+      <p class="hint" id="hintForm">O valor final é confirmado pelo prestador antes do serviço.</p>
+    </div>
+
+    <!-- ESTADO 3: BUSCANDO -->
+    <div id="stateSearching" class="hidden">
+      <div class="searching">
+        <div class="radar"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#8a6100" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h2l2-6h7v6h2"/><path d="M14 11l4 3h3v3h-2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 17h6"/></svg></div>
+        <h1 id="searchTitle">Procurando prestador perto de você…</h1>
+        <p class="sub" id="searchSub">Avisando os guinchos da região de Brasília/DF.</p>
+        <p><span class="demoTag">Demonstração — nenhum prestador real é acionado</span></p>
+      </div>
+      <button type="button" class="ghost danger" id="btnCancelSearch" style="width:100%">Cancelar solicitação</button>
+    </div>
+
+    <!-- ESTADO 4: PRESTADOR A CAMINHO -->
+    <div id="stateDriver" class="hidden">
+      <h1 id="driverTitle">Prestador a caminho</h1>
+      <p class="sub"><span id="driverEtaTxt">Chega em cerca de 12 min</span> · <span class="demoTag">Simulação</span></p>
+      <div class="progress"><div id="tripProgress" style="width:8%"></div></div>
+      <div class="driverCard">
+        <div class="avatar" id="driverAvatar">MC</div>
+        <div>
+          <b id="driverName">Marcos C. (demonstração)</b>
+          <p id="driverInfo">Guincho plataforma · ★ 4,9 · 312 atendimentos</p>
+          <p id="driverService">Serviço: Guincho · Estimativa R$ 150</p>
+        </div>
+        <div class="plate"><span id="driverPlate">DEMO·001</span><small>placa demo</small></div>
+      </div>
+      <div class="steps" id="steps"></div>
+      <div class="rowBtns">
+        <button type="button" class="ghost" id="btnWhats">Mensagem no WhatsApp</button>
+        <button type="button" class="ghost danger" id="btnCancelTrip">Cancelar</button>
+      </div>
+      <button type="button" class="cta amber hidden" id="btnFinish" style="margin-top:12px">Socorro chegou — finalizar</button>
+      <p class="hint">Número do prestador ainda não configurado nesta demonstração.</p>
+    </div>
+
+    <!-- ESTADO 5: CONCLUÍDO -->
+    <div id="stateDone" class="hidden">
+      <div class="searching">
+        <div class="radar" style="background:radial-gradient(circle,rgba(18,183,106,.3) 0 18%,rgba(18,183,106,.14) 19% 42%,transparent 69%)">
+          <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#0b7a45" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
+        </div>
+        <h1>Atendimento concluído</h1>
+        <p class="sub" id="doneSub">Obrigado por usar o SOS Guincho. Dirija com cuidado!</p>
+      </div>
+      <button type="button" class="cta" id="btnAgain">Nova solicitação</button>
+    </div>
+  </section>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<!-- MODAL EMERGÊNCIA -->
+<div class="modal" id="modalEmergency" role="dialog" aria-modal="true" aria-labelledby="emTitle">
+  <div class="modalCard">
+    <h2 id="emTitle">Emergência</h2>
+    <p>Se houver risco de vida, acidente com vítimas ou incêndio, ligue agora para os serviços públicos:</p>
+    <a class="bigBtn" href="tel:193" style="text-decoration:none;color:inherit">
+      <span style="font-size:26px">🚒</span><span><b>193 — Bombeiros</b><span>Acidente, incêndio ou resgate</span></span>
+    </a>
+    <a class="bigBtn" href="tel:190" style="text-decoration:none;color:inherit">
+      <span style="font-size:26px">🚓</span><span><b>190 — Polícia Militar</b><span>Risco ou ocorrência na via</span></span>
+    </a>
+    <button type="button" class="bigBtn" id="btnEmergencyWhats">
+      <span style="font-size:26px">💬</span><span><b>WhatsApp do SOS Guincho</b><span>Número ainda não configurado (demonstração)</span></span>
+    </button>
+    <button type="button" class="cta" id="btnCloseEmergency" style="margin-top:16px">Fechar</button>
+  </div>
+</div>
+
+<!-- MODAL WHATSAPP -->
+<div class="modal" id="modalWhats" role="dialog" aria-modal="true" aria-labelledby="waTitle">
+  <div class="modalCard">
+    <h2 id="waTitle">Mensagem pronta</h2>
+    <p>Quando o número real do prestador for configurado, este botão abre o WhatsApp com esta mensagem:</p>
+    <div class="msgBox" id="waMsg"></div>
+    <button type="button" class="cta" id="btnCloseWhats" style="margin-top:16px">Entendi</button>
+  </div>
+</div>
+
+<script src="assets/hatch-maps.js?v=1"></script>
+<script src="assets/map_helpers.js?v=1"></script>
+<script>
+(function(){
+"use strict";
+var BRASILIA={lat:-15.7939,lng:-47.8828};
+var userPos={lat:BRASILIA.lat,lng:BRASILIA.lng};
+var usingGps=false;
+var SERVICES=[
+ {id:"guincho",name:"Guincho",desc:"Reboque do seu veículo para onde você precisar",price:150,eta:"15–30 min",etaMin:18,color:"#fff3d6",icon:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#8a6100" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h2l2-6h7v6h2"/><path d="M14 11l4 3h3v3h-2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 17h6"/></svg>'},
+ {id:"bateria",name:"Bateria descarregada",desc:"Carga na bateria ou substituição no local",price:80,eta:"20–30 min",etaMin:22,color:"#e3f0ff",icon:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1565d8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="17" height="9" rx="2"/><path d="M22 11v3"/><path d="M11 9.5L8.5 13H11l-2 3"/></svg>'},
+ {id:"pneu",name:"Pneu furado",desc:"Troca pelo estepe ou reparo no local",price:60,eta:"20–30 min",etaMin:20,color:"#e6f7ee",icon:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b7a45" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.4"/><path d="M12 3v5.6M12 15.4V21M3 12h5.6M15.4 12H21M5.6 5.6l4 4M14.4 14.4l4 4M18.4 5.6l-4 4M9.6 14.4l-4 4"/></svg>'},
+ {id:"combustivel",name:"Abastecimento",desc:"Entrega de combustível onde você estiver",price:40,eta:"15–30 min",etaMin:16,color:"#ffe9e9",icon:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#c92a2a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M3 21h14"/><path d="M15 9l3 3v5a2 2 0 0 0 4 0V9.5L19.5 7"/><path d="M8 7h4v4H8z"/></svg>'}
+];
+var selected=null, mapHandle=null, timers=[], tripStep=0, driverPos=null;
+var $=function(id){return document.getElementById(id)};
+function money(v){return "R$ "+v.toFixed(0).replace(".",",")}
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},3200)}
+function syncSheet(){document.documentElement.style.setProperty("--sheetH",$("sheet").offsetHeight+"px")}
+window.addEventListener("resize",syncSheet);
+
+/* ---------- MAPA ---------- */
+function nearbyTrucks(){
+  var offs=[[0.018,-0.014],[-0.015,0.02],[0.026,0.012],[-0.024,-0.018]];
+  return offs.map(function(o,i){return {label:"Prestador próximo "+(i+1)+" (simulação)",lat:userPos.lat+o[0],lng:userPos.lng+o[1],kind:"truck"}});
+}
+function currentPlaces(){
+  var places=[{label:usingGps?"Você está aqui":"Brasília, DF",lat:userPos.lat,lng:userPos.lng,kind:"user"}];
+  if(driverPos){places.push({label:"Prestador a caminho (simulação)",lat:driverPos.lat,lng:driverPos.lng,kind:"truck"})}
+  else{places=places.concat(nearbyTrucks())}
+  return places;
+}
+function renderMap(){
+  var el=$("map");
+  if(mapHandle&&mapHandle.destroy){try{mapHandle.destroy()}catch(e){} mapHandle=null; el.innerHTML=""}
+  if(!window.MapHelpers||!window.HatchMaps){showFallback();return}
+  try{
+    mapHandle=MapHelpers.mountMap(el,{
+      places:currentPlaces(),
+      baseStyle:"light",
+      center:{lat:userPos.lat,lng:userPos.lng},
+      zoom:13,
+      marker:function(place){
+        if(place.kind==="user")return '<div class="pinUser" title="Você"></div>';
+        return '<div class="pinTruck"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h2l2-6h7v6h2"/><path d="M14 11l4 3h3v3h-2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></div>';
+      }
+    },showFallback);
+    if(!mapHandle)showFallback();
+  }catch(e){showFallback()}
+}
+function showFallback(){$("mapFallback").classList.add("show")}
+
+/* ---------- GPS ---------- */
+function locate(silent){
+  if(!navigator.geolocation){if(!silent)toast("GPS não disponível neste aparelho. Usando Brasília/DF.");return}
+  if(!silent)toast("Buscando sua localização…");
+  navigator.geolocation.getCurrentPosition(function(pos){
+    userPos={lat:pos.coords.latitude,lng:pos.coords.longitude};
+    usingGps=true;
+    $("locLabel").textContent="Sua localização atual (GPS)";
+    $("cityPill").textContent="GPS ativo";
+    $("btnLocate").textContent="Atualizar GPS";
+    renderMap();syncSheet();
+    if(!silent)toast("Localização encontrada.");
+  },function(){
+    if(!silent)toast("Não consegui pegar o GPS. Usando Brasília/DF como referência.");
+  },{enableHighAccuracy:true,timeout:9000,maximumAge:60000});
+}
+$("btnGps").addEventListener("click",function(){locate(false)});
+$("btnLocate").addEventListener("click",function(){locate(false)});
+
+/* ---------- SERVIÇOS ---------- */
+var list=$("svcList");
+SERVICES.forEach(function(s){
+  var b=document.createElement("button");
+  b.type="button";b.className="svc";b.dataset.id=s.id;
+  b.setAttribute("aria-pressed","false");
+  b.innerHTML='<span class="svcIcon" style="background:'+s.color+'">'+s.icon+'</span>'+
+    '<span><b>'+s.name+'</b><p>'+s.desc+'</p></span>'+
+    '<span class="svcRight"><b>a partir de '+money(s.price)+'</b><span>'+s.eta+'</span></span>';
+  b.addEventListener("click",function(){selectService(s,b)});
+  list.appendChild(b);
+});
+function selectService(s,btn){
+  selected=s;
+  Array.prototype.forEach.call(list.children,function(c){c.classList.remove("sel");c.setAttribute("aria-pressed","false")});
+  btn.classList.add("sel");btn.setAttribute("aria-pressed","true");
+  var c=$("btnContinue");
+  c.disabled=false;
+  c.textContent="Continuar com "+s.name.toLowerCase();
+  $("hintServices").textContent=s.name+" · a partir de "+money(s.price)+" · chegada em "+s.eta;
+  syncSheet();
+}
+function showState(id){
+  ["stateServices","stateForm","stateSearching","stateDriver","stateDone"].forEach(function(x){
+    $(x).classList.toggle("hidden",x!==id);
+  });
+  $("sheet").scrollTop=0;syncSheet();
+}
+$("btnContinue").addEventListener("click",function(){
+  if(!selected)return;
+  $("formTitle").textContent="Solicitar "+selected.name.toLowerCase();
+  $("estPrice").textContent="a partir de "+money(selected.price);
+  $("estEta").textContent=selected.eta;
+  $("destWrap").classList.toggle("hidden",selected.id!=="guincho");
+  showState("stateForm");
+});
+$("btnBackForm").addEventListener("click",function(){showState("stateServices")});
+
+/* ---------- FORMULÁRIO / SOLICITAÇÃO ---------- */
+function clearTimers(){timers.forEach(clearTimeout);timers=[]}
+function later(fn,ms){timers.push(setTimeout(fn,ms))}
+$("btnRequest").addEventListener("click",function(){
+  var name=$("fName"),phone=$("fPhone"),plate=$("fPlate"),dest=$("fDest");
+  var ok=true;
+  [name,phone,plate].forEach(function(f){f.classList.remove("err")});
+  dest.classList.remove("err");
+  if(name.value.trim().length<2){name.classList.add("err");ok=false}
+  if(phone.value.replace(/\D/g,"").length<10){phone.classList.add("err");ok=false}
+  if(plate.value.trim().length<3){plate.classList.add("err");ok=false}
+  if(selected.id==="guincho"&&dest.value.trim().length<3){dest.classList.add("err");ok=false}
+  if(!ok){
+    $("hintForm").textContent=selected.id==="guincho"
+      ?"Confira nome, telefone, veículo/placa e o destino do reboque."
+      :"Confira nome, telefone e veículo/placa.";
+    toast("Falta preencher alguns campos.");
+    return;
+  }
+  $("searchTitle").textContent="Procurando "+selected.name.toLowerCase()+" perto de você…";
+  $("searchSub").textContent="Avisando os prestadores da região de "+(usingGps?"sua localização":"Brasília/DF")+".";
+  showState("stateSearching");
+  later(startTrip,2600);
+});
+$("btnCancelSearch").addEventListener("click",function(){
+  clearTimers();toast("Solicitação cancelada.");showState("stateServices");
+});
+
+/* ---------- PRESTADOR A CAMINHO (SIMULAÇÃO) ---------- */
+var STEP_LABELS=["Solicitação aceita pelo prestador","Prestador saiu em direção a você","Prestador está chegando","Prestador chegou ao local"];
+function renderSteps(){
+  $("steps").innerHTML=STEP_LABELS.map(function(label,i){
+    var cls=i<tripStep?"done":(i===tripStep?"now":"");
+    var mark=i<tripStep?"✓":String(i+1);
+    return '<div class="step '+cls+'"><i>'+mark+'</i><span>'+label+'</span></div>';
+  }).join("");
+}
+function startTrip(){
+  tripStep=0;
+  driverPos={lat:userPos.lat+0.028,lng:userPos.lng-0.022};
+  var startLat=driverPos.lat,startLng=driverPos.lng;
+  $("driverService").textContent="Serviço: "+selected.name+" · Estimativa a partir de "+money(selected.price);
+  $("driverInfo").textContent=(selected.id==="guincho"?"Guincho plataforma":"Socorro móvel")+" · ★ 4,9 · 312 atendimentos";
+  $("btnFinish").classList.add("hidden");
+  renderSteps();showState("stateDriver");renderMap();
+  var total=6; // etapas de aproximação
+  for(var i=1;i<=total;i++){
+    (function(i){
+      later(function(){
+        var t=i/total;
+        driverPos={lat:startLat+(userPos.lat-startLat)*t,lng:startLng+(userPos.lng-startLng)*t};
+        var eta=Math.max(1,Math.round(selected.etaMin*(1-t)));
+        $("driverEtaTxt").textContent=i===total?"O prestador chegou":"Chega em cerca de "+eta+" min";
+        $("tripProgress").style.width=Math.round(8+92*t)+"%";
+        tripStep=i<2?1:(i<total?2:3);
+        renderSteps();renderMap();
+        if(i===total){
+          $("driverTitle").textContent="Seu socorro chegou";
+          $("btnFinish").classList.remove("hidden");
+          toast("Prestador chegou ao local (simulação).");
+          syncSheet();
+        }
+      },i*2200);
+    })(i);
+  }
+}
+$("btnCancelTrip").addEventListener("click",function(){
+  clearTimers();driverPos=null;renderMap();
+  toast("Atendimento cancelado.");showState("stateServices");
+});
+$("btnFinish").addEventListener("click",function(){
+  clearTimers();
+  $("doneSub").textContent="Serviço de "+selected.name.toLowerCase()+" concluído (simulação). Obrigado por usar o SOS Guincho!";
+  driverPos=null;renderMap();showState("stateDone");
+});
+$("btnAgain").addEventListener("click",function(){
+  $("driverTitle").textContent="Prestador a caminho";
+  showState("stateServices");
+});
+
+/* ---------- WHATSAPP (PLACEHOLDER) ---------- */
+$("btnWhats").addEventListener("click",function(){
+  var msg="Olá! Sou "+($("fName").value.trim()||"cliente")+", solicitei "+selected.name.toLowerCase()+
+    " pelo SOS Guincho.\nVeículo: "+$("fPlate").value.trim()+
+    "\nLocal: "+(usingGps?"minha localização GPS":"Brasília/DF")+
+    (selected.id==="guincho"?"\nDestino: "+$("fDest").value.trim():"")+
+    ($("fObs").value.trim()?"\nObs.: "+$("fObs").value.trim():"");
+  $("waMsg").textContent=msg;
+  $("modalWhats").classList.add("show");
+});
+$("btnCloseWhats").addEventListener("click",function(){$("modalWhats").classList.remove("show")});
+
+/* ---------- EMERGÊNCIA ---------- */
+$("btnEmergency").addEventListener("click",function(){$("modalEmergency").classList.add("show")});
+$("btnCloseEmergency").addEventListener("click",function(){$("modalEmergency").classList.remove("show")});
+$("btnEmergencyWhats").addEventListener("click",function(){
+  $("modalEmergency").classList.remove("show");
+  toast("WhatsApp ainda não configurado: falta o número real do SOS Guincho.");
+});
+[$("modalEmergency"),$("modalWhats")].forEach(function(m){
+  m.addEventListener("click",function(e){if(e.target===m)m.classList.remove("show")});
+});
+
+/* ---------- INÍCIO ---------- */
+renderMap();
+syncSheet();
+setTimeout(syncSheet,400);
+locate(true);
+})();
+</script>
+</body>
+</html>
