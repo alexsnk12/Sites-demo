@@ -1,79 +1,197 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="tattoo">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ofertas de Games | Joystick, cadeira gamer, fones e mais</title>
-<meta name="description" content="Seleção de ofertas de games e eletrônicos: joysticks, cadeiras gamers, fones, videogames, TVs e acessórios.">
+<title>Reis Games Premium | Joystick, cadeira gamer, fones, videogames e TVs</title>
+<meta name="description" content="Reis Games Premium: seleção de joysticks, cadeiras gamers, fones, videogames, TVs e acessórios com ofertas no Mercado Livre.">
+<meta property="og:title" content="Reis Games Premium">
+<meta property="og:description" content="Setup gamer completo: joystick, cadeira gamer, fone, videogame, TV e acessórios selecionados pela Reis.">
+<meta property="og:type" content="website">
 <style>
-:root{--bg:#0b0714;--card:#17102a;--card2:#20163a;--txt:#f5f1ff;--mut:#b9aede;--neon:#00e5ff;--pink:#ff2e9a;--lime:#b6ff2e;--line:#35265e}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#3b1470 0,transparent 60%),radial-gradient(700px 400px at -10% 10%,#063b4d 0,transparent 55%),var(--bg);color:var(--txt)}
-header{padding:28px 18px 10px;max-width:1100px;margin:auto}
-.badge{display:inline-block;border:1px solid var(--neon);color:var(--neon);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-h1{font-size:clamp(34px,7vw,58px);line-height:1.02;margin:14px 0 8px}h1 span{color:var(--neon)}h1 em{color:var(--pink);font-style:normal}
-.sub{color:var(--mut);font-size:17px;max-width:640px;margin:0}
-.chips{display:flex;gap:8px;flex-wrap:wrap;padding:20px 18px 4px;max-width:1100px;margin:auto}
-.chip{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-weight:700;cursor:pointer;font-size:15px}
-.chip.on{background:var(--pink);border-color:var(--pink);color:#fff}
-main{max-width:1100px;margin:auto;padding:14px 18px 40px}
-section{margin-top:30px}h2{font-size:26px;margin:0 0 4px}h2 small{color:var(--lime);font-size:14px;font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:14px}
-.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px}
-.ico{font-size:44px;line-height:1}
-.card h3{margin:4px 0 0;font-size:19px}.card p{margin:0;color:var(--mut);font-size:15px;flex:1}
-.price{font-weight:800;color:var(--lime)}
-.btn{display:block;text-align:center;text-decoration:none;font-weight:800;border-radius:12px;padding:13px;background:linear-gradient(90deg,var(--pink),#ff7a2e);color:#fff}
-.btn.off{background:#2a2145;color:var(--mut);pointer-events:none}
-footer{max-width:1100px;margin:auto;padding:0 18px 34px;color:var(--mut);font-size:13px}
+/* Reis Web Digital — tokens (tema premium preto/dourado) */
+:root{
+  --bg:#0a0a0a;--surface:#141414;--surface-2:#1c1a16;--line:#2e2a22;
+  --accent:#d4af37;--accent-2:#f0d47a;--on-accent:#111111;
+  --txt:#f5f1e6;--mut:#a89f8d;--maxw:1120px;
+  --r-md:16px;--r-lg:22px;--r-pill:999px;
+  --shadow-card:0 14px 34px rgba(0,0,0,.45);--shadow-pop:0 22px 60px rgba(0,0,0,.6);
+  --font-display:Georgia,'Times New Roman',serif;
+  --font-body:Arial,Helvetica,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-body);background:var(--bg);color:var(--txt);line-height:1.55}
+a{color:inherit}
+.wrap{max-width:var(--maxw);margin:auto;padding-left:20px;padding-right:20px}
+
+/* ===== Topo da empresa ===== */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(10,10,10,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:14px;padding-top:12px;padding-bottom:12px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo-mark{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:22px;color:var(--on-accent);background:linear-gradient(140deg,var(--accent-2),var(--accent));box-shadow:var(--shadow-card)}
+.logo b{display:block;font-size:18px;letter-spacing:.14em;text-transform:uppercase}
+.logo small{display:block;color:var(--mut);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.premium-seal{margin-left:auto;border:1px solid var(--accent);color:var(--accent-2);border-radius:var(--r-pill);padding:6px 14px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap}
+
+/* ===== Hero ===== */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);
+  background:
+    radial-gradient(900px 460px at 85% -10%,rgba(212,175,55,.22),transparent 60%),
+    radial-gradient(700px 420px at -10% 20%,rgba(212,175,55,.10),transparent 55%),
+    linear-gradient(180deg,#100e0a,#0a0a0a)}
+.hero .wrap{padding-top:56px;padding-bottom:48px}
+.eyebrow{color:var(--accent-2);font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;margin:0 0 14px}
+h1{font-family:var(--font-display);font-size:clamp(40px,7.5vw,72px);line-height:1.04;margin:0 0 16px;font-weight:700}
+h1 .gold{background:linear-gradient(92deg,var(--accent-2),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{color:var(--mut);font-size:clamp(16px,2.4vw,19px);max-width:640px;margin:0 0 28px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;border-radius:var(--r-pill);padding:14px 26px;font-size:16px;border:1px solid transparent;cursor:pointer}
+.btn-gold{background:linear-gradient(140deg,var(--accent-2),var(--accent));color:var(--on-accent);box-shadow:var(--shadow-card)}
+.btn-ghost{background:transparent;color:var(--txt);border-color:var(--line)}
+.btn:active{transform:translateY(1px)}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:40px}
+.trust div{background:rgba(20,20,20,.72);border:1px solid var(--line);border-radius:var(--r-md);padding:16px 18px}
+.trust b{display:block;color:var(--accent-2);margin-bottom:4px}
+.trust span{color:var(--mut);font-size:14px}
+
+/* ===== Filtro ===== */
+.filterbar{position:sticky;top:69px;z-index:40;background:rgba(10,10,10,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+.chip{background:var(--surface);color:var(--txt);border:1px solid var(--line);border-radius:var(--r-pill);padding:9px 16px;font-weight:700;cursor:pointer;font-size:15px;font-family:var(--font-body)}
+.chip:hover{border-color:var(--accent)}
+.chip.on{background:linear-gradient(140deg,var(--accent-2),var(--accent));border-color:var(--accent);color:var(--on-accent)}
+
+/* ===== Catálogo ===== */
+main{padding-top:8px;padding-bottom:24px}
+section{margin-top:44px}
+.sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px}
+h2{font-family:var(--font-display);font-size:clamp(26px,4vw,36px);margin:0}
+.sec-head small{color:var(--accent-2);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:20px}
+.card{position:relative;background:linear-gradient(165deg,var(--surface-2),var(--surface));border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow-card);transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--accent);transform:translateY(-3px)}
+.card .tag{align-self:flex-start;color:var(--accent-2);border:1px solid var(--line);border-radius:var(--r-pill);padding:3px 11px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.card .star{position:absolute;top:18px;right:18px;background:linear-gradient(140deg,var(--accent-2),var(--accent));color:var(--on-accent);border-radius:var(--r-pill);padding:4px 12px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.card .ico{font-size:52px;line-height:1.1}
+.card h3{margin:2px 0 0;font-size:20px}
+.card p{margin:0;color:var(--mut);font-size:15px;flex:1}
+.price{font-weight:800;color:var(--accent-2);font-size:18px}
+.price small{display:block;color:var(--mut);font-weight:400;font-size:13px}
+.offer{display:block;text-align:center;text-decoration:none;font-weight:800;border-radius:14px;padding:14px;background:linear-gradient(140deg,var(--accent-2),var(--accent));color:var(--on-accent);font-size:16px}
+.offer:hover{filter:brightness(1.06)}
+.offer.off{background:#24211b;color:var(--mut);pointer-events:none;border:1px dashed var(--line)}
 .hidden{display:none}
+
+/* ===== Como funciona ===== */
+.how{margin:56px 0 8px;background:linear-gradient(165deg,var(--surface-2),var(--surface));border:1px solid var(--line);border-radius:var(--r-lg);padding:32px 28px;box-shadow:var(--shadow-card)}
+.how h2{margin-bottom:8px}
+.how>p{color:var(--mut);margin:0 0 24px;max-width:640px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.step{border:1px solid var(--line);border-radius:var(--r-md);padding:20px;background:rgba(10,10,10,.45)}
+.step .n{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:var(--on-accent);background:linear-gradient(140deg,var(--accent-2),var(--accent));margin-bottom:12px}
+.step b{display:block;margin-bottom:6px}
+.step span{color:var(--mut);font-size:14px}
+
+/* ===== Rodapé ===== */
+footer{border-top:1px solid var(--line);margin-top:48px;background:#080808}
+footer .wrap{padding-top:34px;padding-bottom:40px}
+.foot-brand{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+footer p{color:var(--mut);font-size:13px;max-width:760px;margin:0 0 10px}
+footer .sig{color:var(--txt);font-size:14px}
+@media(max-width:560px){.premium-seal{display:none}.filterbar{top:69px}.hero .wrap{padding-top:40px}}
 </style>
 </head>
 <body>
-<header>
-  <span class="badge">🎮 Ofertas selecionadas</span>
-  <h1>Games &amp; eletrônicos<br><span>sem pagar</span> <em>caro</em></h1>
-  <p class="sub">Joystick, cadeira gamer, fone, videogame, TV e acessórios — seleção de ofertas pra você montar ou melhorar seu setup.</p>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="#topo" aria-label="Reis Games Premium">
+      <span class="logo-mark">R</span>
+      <span><b>Reis Games</b><small>by Reis Web Digital · Brasília/DF</small></span>
+    </a>
+    <span class="premium-seal">★ Premium</span>
+  </div>
 </header>
 
-<nav class="chips" id="chips">
-  <button class="chip on" data-f="all">Tudo</button>
-  <button class="chip" data-f="joystick">🎮 Joysticks</button>
-  <button class="chip" data-f="cadeira">🪑 Cadeiras gamers</button>
-  <button class="chip" data-f="fone">🎧 Fones</button>
-  <button class="chip" data-f="console">🕹️ Videogames</button>
-  <button class="chip" data-f="tv">📺 TVs</button>
-  <button class="chip" data-f="acessorio">⌨️ Acessórios</button>
+<div class="hero" id="topo">
+  <div class="wrap">
+    <p class="eyebrow">Seleção premium de games &amp; eletrônicos</p>
+    <h1>Seu setup gamer,<br><span class="gold">nível premium.</span></h1>
+    <p class="lead">Joystick na frente, cadeira gamer, fone, videogame, TV e acessórios — curadoria da Reis com ofertas no Mercado Livre. Você escolhe, clica e compra direto na loja, com o mesmo preço.</p>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="#catalogo">Ver o catálogo ↓</a>
+      <a class="btn btn-ghost" href="#como-funciona">Como funciona</a>
+    </div>
+    <div class="trust">
+      <div><b>Compra no Mercado Livre</b><span>Pagamento, entrega e garantia direto na plataforma que você já conhece.</span></div>
+      <div><b>Mesmo preço pra você</b><span>Comprando pelo nosso link, o valor não muda — quem paga a comissão é a loja.</span></div>
+      <div><b>Curadoria Reis</b><span>Produtos escolhidos a dedo pra montar ou melhorar seu setup sem desperdício.</span></div>
+    </div>
+  </div>
+</div>
+
+<nav class="filterbar" aria-label="Filtrar por categoria">
+  <div class="wrap chips" id="chips">
+    <button type="button" class="chip on" data-f="all">Tudo</button>
+    <button type="button" class="chip" data-f="joystick">🎮 Joysticks</button>
+    <button type="button" class="chip" data-f="cadeira">🪑 Cadeiras gamers</button>
+    <button type="button" class="chip" data-f="fone">🎧 Fones</button>
+    <button type="button" class="chip" data-f="console">🕹️ Videogames</button>
+    <button type="button" class="chip" data-f="tv">📺 TVs e monitores</button>
+    <button type="button" class="chip" data-f="acessorio">⌨️ Acessórios</button>
+  </div>
 </nav>
 
-<main id="main"></main>
+<main class="wrap" id="catalogo"></main>
+
+<div class="wrap">
+  <section class="how" id="como-funciona">
+    <h2>Como funciona</h2>
+    <p>Sem carrinho aqui e sem complicação: cada produto leva direto ao anúncio no Mercado Livre.</p>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><b>Escolha o produto</b><span>Navegue pelo catálogo ou filtre pela categoria que você procura.</span></div>
+      <div class="step"><span class="n">2</span><b>Clique em “Ver oferta”</b><span>Você vai direto ao anúncio no Mercado Livre, já no produto certo.</span></div>
+      <div class="step"><span class="n">3</span><b>Compre na loja</b><span>Pagamento, frete e garantia são do Mercado Livre — e o preço é o mesmo pra você.</span></div>
+    </div>
+  </section>
+</div>
 
 <footer>
-  <p>Os links desta página são de afiliado: comprando por eles, você paga o mesmo preço e ajuda a manter a seleção de ofertas. Preços e disponibilidade são os da loja no momento da compra e podem mudar.</p>
+  <div class="wrap">
+    <div class="foot-brand">
+      <span class="logo-mark">R</span>
+      <span><b style="letter-spacing:.14em;text-transform:uppercase">Reis Games Premium</b><br><small style="color:var(--mut)">by Reis Web Digital · Brasília/DF</small></span>
+    </div>
+    <p><strong>Aviso de afiliado:</strong> os links desta página são links de afiliado do Mercado Livre. Comprando por eles, você paga o mesmo preço e a Reis recebe uma comissão da loja, sem custo extra pra você. Preços, frete e disponibilidade são os do anúncio no momento da compra e podem mudar sem aviso.</p>
+    <p class="sig">© Reis Web Digital — seleção de ofertas feita em Brasília/DF.</p>
+  </div>
 </footer>
 
 <script>
 /* ============================================================
    ALEX: COLE SEUS LINKS DE AFILIADO AQUI 👇
-   É só colar o link entre as aspas de cada produto.
+   É só colar o link do Mercado Livre entre as aspas de "link".
    Se quiser, troque também o nome e o preço (price).
    Produto sem link aparece como "Oferta em breve".
+   Sem carrinho: cada botão leva direto ao seu link de afiliado.
    ============================================================ */
 const PRODUTOS = [
   // 🎮 JOYSTICKS (na frente)
-  {cat:"joystick", ico:"🎮", nome:"Joystick sem fio", desc:"Controle sem fio pra jogar sem cabo atrapalhando.", price:"", link:""},
+  {cat:"joystick", ico:"🎮", nome:"Joystick sem fio", desc:"Controle sem fio pra jogar sem cabo atrapalhando, com resposta rápida.", price:"", link:"", destaque:true},
   {cat:"joystick", ico:"🎮", nome:"Joystick com fio", desc:"Opção barata e sem atraso pra PC e console.", price:"", link:""},
   {cat:"joystick", ico:"🕹️", nome:"Controle retrô / arcade", desc:"Pra quem curte jogo clássico e fliperama.", price:"", link:""},
   // 🪑 CADEIRAS GAMERS
-  {cat:"cadeira", ico:"🪑", nome:"Cadeira gamer reclinável", desc:"Conforto pra jogar por horas sem quebrar as costas.", price:"", link:""},
+  {cat:"cadeira", ico:"🪑", nome:"Cadeira gamer reclinável", desc:"Conforto premium pra jogar por horas sem quebrar as costas.", price:"", link:"", destaque:true},
   {cat:"cadeira", ico:"🪑", nome:"Cadeira gamer custo-benefício", desc:"Boa, bonita e sem custar um rim.", price:"", link:""},
   // 🎧 FONES
-  {cat:"fone", ico:"🎧", nome:"Fone gamer com microfone", desc:"Pra ouvir o passo do inimigo e falar com o squad.", price:"", link:""},
+  {cat:"fone", ico:"🎧", nome:"Fone gamer com microfone", desc:"Pra ouvir o passo do inimigo e falar com o squad.", price:"", link:"", destaque:true},
   {cat:"fone", ico:"🎧", nome:"Fone Bluetooth", desc:"Sem fio, pra jogo, música e rua.", price:"", link:""},
   // 🕹️ VIDEOGAMES
   {cat:"console", ico:"🕹️", nome:"Console de videogame", desc:"O videogame da vez, quando aparece oferta forte.", price:"", link:""},
   {cat:"console", ico:"👾", nome:"Console portátil / retrô", desc:"Pra jogar em qualquer lugar.", price:"", link:""},
-  // 📺 TVs
-  {cat:"tv", ico:"📺", nome:"Smart TV pra games", desc:"Tela grande pra jogar e assistir.", price:"", link:""},
+  // 📺 TVs E MONITORES
+  {cat:"tv", ico:"📺", nome:"Smart TV pra games", desc:"Tela grande pra jogar e assistir com qualidade.", price:"", link:""},
   {cat:"tv", ico:"🖥️", nome:"Monitor gamer", desc:"Pra quem joga no PC e quer fluidez.", price:"", link:""},
   // ⌨️ ACESSÓRIOS
   {cat:"acessorio", ico:"⌨️", nome:"Teclado mecânico gamer", desc:"Tecla rápida e luz pra completar o setup.", price:"", link:""},
@@ -83,34 +201,43 @@ const PRODUTOS = [
 
 const CATS = [
   ["joystick","🎮 Joysticks","o queridinho da página"],
-  ["cadeira","🪑 Cadeiras gamers",""],
-  ["fone","🎧 Fones",""],
+  ["cadeira","🪑 Cadeiras gamers","conforto de verdade"],
+  ["fone","🎧 Fones","som que decide partida"],
   ["console","🕹️ Videogames",""],
   ["tv","📺 TVs e monitores",""],
-  ["acessorio","⌨️ Acessórios",""],
+  ["acessorio","⌨️ Acessórios","pra fechar o setup"],
 ];
-const main = document.getElementById('main');
+const CAT_NOME = {joystick:"Joystick",cadeira:"Cadeira gamer",fone:"Fone",console:"Videogame",tv:"TV / Monitor",acessorio:"Acessório"};
+
+const main = document.getElementById('catalogo');
 for (const [cat,titulo,nota] of CATS){
   const itens = PRODUTOS.filter(p=>p.cat===cat);
   const sec = document.createElement('section');
   sec.dataset.cat = cat;
-  sec.innerHTML = `<h2>${titulo} ${nota?`<small>★ ${nota}</small>`:''}</h2><div class="grid">` +
+  sec.innerHTML =
+    `<div class="sec-head"><h2>${titulo}</h2>${nota?`<small>★ ${nota}</small>`:''}</div><div class="grid">` +
     itens.map(p=>`
       <article class="card">
-        <div class="ico">${p.ico}</div>
+        ${p.destaque?`<span class="star">★ Destaque</span>`:''}
+        <span class="tag">${CAT_NOME[p.cat]}</span>
+        <div class="ico" aria-hidden="true">${p.ico}</div>
         <h3>${p.nome}</h3>
         <p>${p.desc}</p>
-        ${p.price?`<div class="price">${p.price}</div>`:''}
+        ${p.price
+          ? `<div class="price">${p.price}<small>preço no anúncio do Mercado Livre</small></div>`
+          : `<div class="price"><small>Preço e condições no anúncio</small></div>`}
         ${p.link
-          ? `<a class="btn" href="${p.link}" target="_blank" rel="noopener sponsored">Ver oferta →</a>`
-          : `<span class="btn off">Oferta em breve</span>`}
-      </article>`).join('') + `</div>`;
+          ? `<a class="offer" href="${p.link}" target="_blank" rel="noopener sponsored">Ver oferta no Mercado Livre →</a>`
+          : `<span class="offer off" aria-disabled="true">Oferta em breve</span>`}
+      </article>`).join('') +
+    `</div>`;
   main.appendChild(sec);
 }
+
 document.getElementById('chips').addEventListener('click', e=>{
   const b = e.target.closest('.chip'); if(!b) return;
   document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on', c===b));
-  document.querySelectorAll('main section').forEach(s=>{
+  document.querySelectorAll('#catalogo section').forEach(s=>{
     s.classList.toggle('hidden', b.dataset.f!=='all' && s.dataset.cat!==b.dataset.f);
   });
 });
