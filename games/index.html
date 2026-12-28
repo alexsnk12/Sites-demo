@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ofertas de Games | Joystick, cadeira gamer, fones e mais</title>
+<meta name="description" content="Seleção de ofertas de games e eletrônicos: joysticks, cadeiras gamers, fones, videogames, TVs e acessórios.">
+<style>
+:root{--bg:#0b0714;--card:#17102a;--card2:#20163a;--txt:#f5f1ff;--mut:#b9aede;--neon:#00e5ff;--pink:#ff2e9a;--lime:#b6ff2e;--line:#35265e}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#3b1470 0,transparent 60%),radial-gradient(700px 400px at -10% 10%,#063b4d 0,transparent 55%),var(--bg);color:var(--txt)}
+header{padding:28px 18px 10px;max-width:1100px;margin:auto}
+.badge{display:inline-block;border:1px solid var(--neon);color:var(--neon);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+h1{font-size:clamp(34px,7vw,58px);line-height:1.02;margin:14px 0 8px}h1 span{color:var(--neon)}h1 em{color:var(--pink);font-style:normal}
+.sub{color:var(--mut);font-size:17px;max-width:640px;margin:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:20px 18px 4px;max-width:1100px;margin:auto}
+.chip{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-weight:700;cursor:pointer;font-size:15px}
+.chip.on{background:var(--pink);border-color:var(--pink);color:#fff}
+main{max-width:1100px;margin:auto;padding:14px 18px 40px}
+section{margin-top:30px}h2{font-size:26px;margin:0 0 4px}h2 small{color:var(--lime);font-size:14px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:14px}
+.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.ico{font-size:44px;line-height:1}
+.card h3{margin:4px 0 0;font-size:19px}.card p{margin:0;color:var(--mut);font-size:15px;flex:1}
+.price{font-weight:800;color:var(--lime)}
+.btn{display:block;text-align:center;text-decoration:none;font-weight:800;border-radius:12px;padding:13px;background:linear-gradient(90deg,var(--pink),#ff7a2e);color:#fff}
+.btn.off{background:#2a2145;color:var(--mut);pointer-events:none}
+footer{max-width:1100px;margin:auto;padding:0 18px 34px;color:var(--mut);font-size:13px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+  <span class="badge">🎮 Ofertas selecionadas</span>
+  <h1>Games &amp; eletrônicos<br><span>sem pagar</span> <em>caro</em></h1>
+  <p class="sub">Joystick, cadeira gamer, fone, videogame, TV e acessórios — seleção de ofertas pra você montar ou melhorar seu setup.</p>
+</header>
+
+<nav class="chips" id="chips">
+  <button class="chip on" data-f="all">Tudo</button>
+  <button class="chip" data-f="joystick">🎮 Joysticks</button>
+  <button class="chip" data-f="cadeira">🪑 Cadeiras gamers</button>
+  <button class="chip" data-f="fone">🎧 Fones</button>
+  <button class="chip" data-f="console">🕹️ Videogames</button>
+  <button class="chip" data-f="tv">📺 TVs</button>
+  <button class="chip" data-f="acessorio">⌨️ Acessórios</button>
+</nav>
+
+<main id="main"></main>
+
+<footer>
+  <p>Os links desta página são de afiliado: comprando por eles, você paga o mesmo preço e ajuda a manter a seleção de ofertas. Preços e disponibilidade são os da loja no momento da compra e podem mudar.</p>
+</footer>
+
+<script>
+/* ============================================================
+   ALEX: COLE SEUS LINKS DE AFILIADO AQUI 👇
+   É só colar o link entre as aspas de cada produto.
+   Se quiser, troque também o nome e o preço (price).
+   Produto sem link aparece como "Oferta em breve".
+   ============================================================ */
+const PRODUTOS = [
+  // 🎮 JOYSTICKS (na frente)
+  {cat:"joystick", ico:"🎮", nome:"Joystick sem fio", desc:"Controle sem fio pra jogar sem cabo atrapalhando.", price:"", link:""},
+  {cat:"joystick", ico:"🎮", nome:"Joystick com fio", desc:"Opção barata e sem atraso pra PC e console.", price:"", link:""},
+  {cat:"joystick", ico:"🕹️", nome:"Controle retrô / arcade", desc:"Pra quem curte jogo clássico e fliperama.", price:"", link:""},
+  // 🪑 CADEIRAS GAMERS
+  {cat:"cadeira", ico:"🪑", nome:"Cadeira gamer reclinável", desc:"Conforto pra jogar por horas sem quebrar as costas.", price:"", link:""},
+  {cat:"cadeira", ico:"🪑", nome:"Cadeira gamer custo-benefício", desc:"Boa, bonita e sem custar um rim.", price:"", link:""},
+  // 🎧 FONES
+  {cat:"fone", ico:"🎧", nome:"Fone gamer com microfone", desc:"Pra ouvir o passo do inimigo e falar com o squad.", price:"", link:""},
+  {cat:"fone", ico:"🎧", nome:"Fone Bluetooth", desc:"Sem fio, pra jogo, música e rua.", price:"", link:""},
+  // 🕹️ VIDEOGAMES
+  {cat:"console", ico:"🕹️", nome:"Console de videogame", desc:"O videogame da vez, quando aparece oferta forte.", price:"", link:""},
+  {cat:"console", ico:"👾", nome:"Console portátil / retrô", desc:"Pra jogar em qualquer lugar.", price:"", link:""},
+  // 📺 TVs
+  {cat:"tv", ico:"📺", nome:"Smart TV pra games", desc:"Tela grande pra jogar e assistir.", price:"", link:""},
+  {cat:"tv", ico:"🖥️", nome:"Monitor gamer", desc:"Pra quem joga no PC e quer fluidez.", price:"", link:""},
+  // ⌨️ ACESSÓRIOS
+  {cat:"acessorio", ico:"⌨️", nome:"Teclado mecânico gamer", desc:"Tecla rápida e luz pra completar o setup.", price:"", link:""},
+  {cat:"acessorio", ico:"🖱️", nome:"Mouse gamer", desc:"Precisão pra mira não tremer.", price:"", link:""},
+  {cat:"acessorio", ico:"🔋", nome:"Carregador / bateria de controle", desc:"Pra nunca ficar sem bateria no meio da partida.", price:"", link:""},
+];
+
+const CATS = [
+  ["joystick","🎮 Joysticks","o queridinho da página"],
+  ["cadeira","🪑 Cadeiras gamers",""],
+  ["fone","🎧 Fones",""],
+  ["console","🕹️ Videogames",""],
+  ["tv","📺 TVs e monitores",""],
+  ["acessorio","⌨️ Acessórios",""],
+];
+const main = document.getElementById('main');
+for (const [cat,titulo,nota] of CATS){
+  const itens = PRODUTOS.filter(p=>p.cat===cat);
+  const sec = document.createElement('section');
+  sec.dataset.cat = cat;
+  sec.innerHTML = `<h2>${titulo} ${nota?`<small>★ ${nota}</small>`:''}</h2><div class="grid">` +
+    itens.map(p=>`
+      <article class="card">
+        <div class="ico">${p.ico}</div>
+        <h3>${p.nome}</h3>
+        <p>${p.desc}</p>
+        ${p.price?`<div class="price">${p.price}</div>`:''}
+        ${p.link
+          ? `<a class="btn" href="${p.link}" target="_blank" rel="noopener sponsored">Ver oferta →</a>`
+          : `<span class="btn off">Oferta em breve</span>`}
+      </article>`).join('') + `</div>`;
+  main.appendChild(sec);
+}
+document.getElementById('chips').addEventListener('click', e=>{
+  const b = e.target.closest('.chip'); if(!b) return;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on', c===b));
+  document.querySelectorAll('main section').forEach(s=>{
+    s.classList.toggle('hidden', b.dataset.f!=='all' && s.dataset.cat!==b.dataset.f);
+  });
+});
+</script>
+</body>
+</html>
